@@ -254,6 +254,7 @@ class SettingsApp:
         self._nav_button("media", "Media")
         self._nav_button("lmu", "LMU buttons")
         self._nav_button("tinypedal", "Overlays")
+        self._nav_button("crewchief", "Spotter")
         from mozauni.device_pages import DevicePages
         self.devices = DevicePages(self)
         self.devices.install()
@@ -348,14 +349,19 @@ class SettingsApp:
         ctk.CTkLabel(words, text="Uni", font=self.font_small, text_color=ORANGE, anchor="w").pack(anchor="w")
 
         ctk.CTkFrame(side, height=1, fg_color=LINE).pack(fill="x", padx=18, pady=(12, 14))
-        self._nav_host = side
-
+        self._nav_host = ctk.CTkScrollableFrame(
+            side, fg_color=SIDE, corner_radius=0, border_width=0,
+            scrollbar_fg_color="#1C1C1C", scrollbar_button_color="#8A8A8A",
+            scrollbar_button_hover_color=ORANGE,
+        )
         foot = ctk.CTkFrame(side, fg_color="transparent")
         foot.pack(side="bottom", fill="x", padx=14, pady=16)
+        self._nav_host.pack(fill="both", expand=True)
         self._side_lines: dict[str, tuple[ctk.CTkFrame, ctk.CTkLabel]] = {}
         for key, title in (
             ("lights", "Wheel lights"), ("media", "Media"),
             ("ctrl", "LMU buttons"), ("tinypedal", "Overlays"),
+            ("crewchief", "Spotter"),
         ):
             line = ctk.CTkFrame(foot, fg_color="transparent")
             line.pack(fill="x", pady=2)
@@ -378,7 +384,7 @@ class SettingsApp:
         accent.pack(side="left", padx=(2, 8))
         accent.pack_propagate(False)
         button = ctk.CTkButton(
-            row, text=text, anchor="w", width=190, height=40, corner_radius=10,
+            row, text=text, anchor="w", width=168, height=40, corner_radius=10,
             font=self.font_nav, fg_color="transparent", hover_color="#222222",
             text_color="#D0D0D0", command=lambda n=name: self._show_page(n),
         )
@@ -414,6 +420,8 @@ class SettingsApp:
                 self._load_media(self._media_data)
         elif name == "tinypedal":
             self._build_tinypedal()
+        elif name == "crewchief":
+            self._build_crewchief()
         elif name == "lmu":
             self._build_ctrl()
             if self._ctrl_data is not None:
@@ -437,7 +445,8 @@ class SettingsApp:
     def _scroll(self, page) -> ctk.CTkScrollableFrame:
         body = ctk.CTkScrollableFrame(
             page, fg_color=BG, corner_radius=0, border_width=0,
-            scrollbar_button_color="#3A3A3A", scrollbar_button_hover_color=ORANGE,
+            scrollbar_fg_color="#2A2A2A", scrollbar_button_color="#8A8A8A",
+            scrollbar_button_hover_color=ORANGE,
         )
         body.pack(fill="both", expand=True, padx=24, pady=(8, 0))
         return body
@@ -572,8 +581,7 @@ class SettingsApp:
         self._header(page, "Home",
                      "Turn any job off and the others keep running. "
                      "Closing this window leaves Uni in the tray.")
-        body = ctk.CTkFrame(page, fg_color=BG)
-        body.pack(fill="both", expand=True, padx=32, pady=(12, 24))
+        body = self._scroll(page)
         grid = ctk.CTkFrame(body, fg_color="transparent")
         grid.pack(fill="x")
         grid.columnconfigure(0, weight=1)
@@ -596,6 +604,10 @@ class SettingsApp:
              "Lap timing, fuel, and the other overlays, drawn by Uni on top of the sim. "
              "Choose them on the Overlays page.",
              2, 0, 2, (0, 0)),
+            ("crewchief", "Spotter",
+             "CrewChief's calls, spoken with the voices already on this PC. "
+             "Uni does the talking. CrewChief itself does not run.",
+             3, 0, 2, (0, 0)),
         )
         for name, title, blurb, row_n, column, span, padx in cards:
             outer, inner = self._card_grid(grid)
@@ -795,7 +807,97 @@ class SettingsApp:
         if self.supervisor.tinypedal.is_alive():
             request_reload()
 
-    def _switch_row(self, parent, title: str, detail: str, variable) -> None:
+    def _build_crewchief(self) -> None:
+        page = self._page("crewchief")
+        self._header(
+            page, "Spotter",
+            "CrewChief's calls, spoken with the voices already on this PC. "
+            "Turn it on here. Voice commands use the microphone CrewChief was set to. "
+            "CrewChief itself stays closed.",
+        )
+        body = self._scroll(page)
+        bar = self._footer(page, "The spotter picks this up while it is running. No restart.")
+        self._primary(bar, "Save spotter", self._apply_crewchief, width=150).pack(side="right")
+
+        running = self._card(body)
+        self._switch_row(
+            running, "Spotter",
+            "On while you drive. It cannot hear you until this is on.",
+            self._enable_vars["crewchief"],
+            command=lambda: self._on_enable("crewchief"),
+        )
+
+        voice_mod = _crewchief_file("voice")
+        module = _crewchief_file("module")
+        root = voice_mod.sounds_root()
+        card = self._card(body)
+        ctk.CTkLabel(card, text="Spotter voice", font=self.font_head, text_color=TEXT, anchor="w").pack(anchor="w")
+        if root is None:
+            detail = "No CrewChief voices were found in %LOCALAPPDATA%\\CrewChiefV4\\Sounds\\voice."
+        else:
+            detail = str(root)
+        ctk.CTkLabel(card, text=detail, font=self.font_small, text_color=MUTED, anchor="w",
+                     justify="left", wraplength=720).pack(anchor="w", pady=(2, 10))
+        options = module.load_options()
+        names = voice_mod.voices(root)
+        current = options["voice"] if options["voice"] in names else names[0]
+        self._cc_voice = tk.StringVar(value=current)
+        ctk.CTkComboBox(
+            card, values=names, variable=self._cc_voice, state="readonly",
+            width=280, height=36, corner_radius=8, fg_color=FIELD, border_color=LINE,
+            button_color="#3A3A3A", button_hover_color=ORANGE, dropdown_fg_color=CARD,
+            dropdown_hover_color=RAISED, dropdown_text_color=TEXT, text_color=TEXT, font=self.font_body,
+        ).pack(anchor="w")
+
+        setup = self._card(body)
+        ctk.CTkLabel(setup, text="Alongside", font=self.font_head, text_color=TEXT, anchor="w").pack(anchor="w")
+        ctk.CTkLabel(
+            setup, text="The same numbers CrewChief uses for Le Mans Ultimate.",
+            font=self.font_small, text_color=MUTED, anchor="w",
+        ).pack(anchor="w", pady=(2, 10))
+        self._cc_numbers: dict[str, tk.DoubleVar] = {}
+        for key, title, low, high, steps in (
+            ("car_length", "Car length, metres", 3, 6, 30),
+            ("gap_for_clear", "Gap before a clear, metres", 0, 2, 20),
+            ("min_speed", "Stay quiet below, metres per second", 0, 40, 40),
+            ("max_closing", "Ignore a faster pass, metres per second", 1, 30, 29),
+            ("clear_ms", "Pause before clear, milliseconds", 0, 1000, 20),
+            ("hold_repeat", "Repeat still there, seconds", 1, 10, 9),
+        ):
+            var = tk.DoubleVar(value=float(options.get(key, low)))
+            self._cc_numbers[key] = var
+            self._slider_row(setup, title, var, low, high, steps)
+
+        self._cc_features: dict[str, tk.BooleanVar] = {}
+        for heading, rows in _CREWCHIEF_GROUPS:
+            calls = self._card(body)
+            ctk.CTkLabel(calls, text=heading, font=self.font_head, text_color=TEXT, anchor="w").pack(anchor="w", pady=(0, 8))
+            for key, title, detail in rows:
+                var = tk.BooleanVar(value=bool(options.get(key, True)))
+                self._cc_features[key] = var
+                self._switch_row(calls, title, detail, var)
+
+    def _apply_crewchief(self) -> None:
+        module = _crewchief_file("module")
+        features = {key: bool(var.get()) for key, var in self._cc_features.items()}
+        features.update({key: float(var.get()) for key, var in self._cc_numbers.items()})
+        try:
+            module.save_options(self._cc_voice.get(), features)
+        except OSError as exc:
+            messagebox.showerror("MOZA Uni", f"Could not save the spotter:\n{exc}", parent=self.root)
+
+    def _slider_row(self, parent, title: str, variable, low: float, high: float, steps: int) -> None:
+        row = ctk.CTkFrame(parent, fg_color=CARD)
+        row.pack(fill="x", pady=(0, 8))
+        ctk.CTkLabel(row, text=title, font=self.font_body, text_color=TEXT, anchor="w").pack(anchor="w")
+        slider = ctk.CTkSlider(
+            row, from_=low, to=high, number_of_steps=steps, variable=variable, height=16,
+            progress_color=ORANGE, fg_color="#3A3A3A", button_color="#FFFFFF", button_hover_color="#FFFFFF",
+        )
+        slider.pack(fill="x", pady=(6, 0))
+        quiet_slider(slider)
+
+    def _switch_row(self, parent, title: str, detail: str, variable, command=None) -> None:
         row = ctk.CTkFrame(parent, fg_color=CARD)
         row.pack(fill="x", pady=(0, 10))
         text = ctk.CTkFrame(row, fg_color=CARD)
@@ -803,7 +905,7 @@ class SettingsApp:
         ctk.CTkLabel(text, text=title, font=self.font_body, text_color=TEXT, anchor="w").pack(anchor="w")
         if detail:
             ctk.CTkLabel(text, text=detail, font=self.font_small, text_color=MUTED, anchor="w").pack(anchor="w")
-        self._switch(row, variable).pack(side="right", padx=(12, 0))
+        self._switch(row, variable, command=command).pack(side="right", padx=(12, 0))
 
     def _restart(self, name: str) -> None:
         module = self.supervisor.by_name(name)
@@ -2227,6 +2329,7 @@ class SettingsApp:
             self.supervisor.ctrl.status(), self.supervisor.ctrl.enabled(),
             self.supervisor.media.status(), self.supervisor.media.enabled(),
             self.supervisor.tinypedal.status(), self.supervisor.tinypedal.enabled(),
+            self.supervisor.crewchief.status(), self.supervisor.crewchief.enabled(),
         )
         if self.status_var.get() != summary:
             self.status_var.set(summary)
@@ -2639,6 +2742,55 @@ def _scroll_ancestor(event):
                 return "break"
         widget = master
     return "break"
+
+
+_CREWCHIEF_GROUPS = (
+    ("Cars", (
+        ("cars", "Cars alongside", "Left, right, still there, and clear."),
+        ("three_wide", "Three wide", "Call it when there is a car on both sides."),
+        ("names", "Driver names", "Say the name of the car ahead when it changes."),
+    )),
+    ("Voice commands", (
+        ("commands", "Listen",
+         "CrewChief's own phrases. Can you hear me. How's my fuel. What's my position. "
+         "Damage report. How are my tire temps. What's my last lap time. How long's left. "
+         "Spot. Don't spot. Keep quiet. Keep me informed."),
+    )),
+    ("Messages", (
+        ("flags", "Flags", "Blue, local yellow, and full-course yellow."),
+        ("fuel", "Fuel", "Laps of fuel left, the litres, and virtual energy."),
+        ("damage", "Damage", "Impacts, punctures, and a missing wheel."),
+        ("engine", "Engine", "Hot oil, hot water, and a stall."),
+        ("tyres", "Tyres", "Cold tyres and a tyre that is cooking."),
+        ("brakes", "Brakes", "Brakes that are cooking, and brakes that have gone cold."),
+        ("wear", "Tyre wear", "A tyre that is worn down."),
+        ("laps", "Laps", "Green, two to go, last lap, and a personal best."),
+        ("position", "Position", "Leading, a pass, and being passed."),
+        ("pits", "Pit stop", "Box when a stop is requested."),
+        ("penalties", "Penalties", "A new penalty, a deleted lap, and cutting the track."),
+        ("conditions", "Conditions", "Rain and the track temperature."),
+        ("race_time", "Race time", "Twenty, ten, five, two, and one minute left."),
+        ("battery", "Battery", "Charge falling through the warnings."),
+        ("aids", "Overtaking aids", "DRS and push-to-pass becoming available."),
+        ("gaps", "Gaps", "The gap ahead and the gap behind, in seconds."),
+        ("multiclass", "Multiclass", "A faster class closing from behind."),
+        ("push", "Push", "A win or a podium that is close."),
+        ("pearls", "Pearls of wisdom", "An occasional comment between the calls."),
+    )),
+)
+
+
+def _crewchief_file(name: str):
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "modules" / "crewchief" / f"{name}.py"
+    spec = importlib.util.spec_from_file_location(f"moza_crewchief_{name}", path)
+    if spec is None or spec.loader is None:
+        raise ImportError(name)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def _unique_control_id(controls: list, base: str) -> str:

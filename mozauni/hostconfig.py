@@ -20,7 +20,7 @@ CTRL_NAME = "ctrl.json"
 MEDIA_NAME = "media.json"
 PROFILE_NAME = "profile.json"
 
-MODULE_NAMES = ("lights", "media", "ctrl", "tinypedal")
+MODULE_NAMES = ("lights", "media", "ctrl", "tinypedal", "crewchief")
 
 DEFAULT_HOST = {
     "show_on_start": True,
@@ -29,6 +29,7 @@ DEFAULT_HOST = {
         "media": {"enabled": True},
         "ctrl": {"enabled": True},
         "tinypedal": {"enabled": False},
+        "crewchief": {"enabled": False},
     },
 }
 

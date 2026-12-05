@@ -118,7 +118,7 @@ class HomeTest(unittest.TestCase):
             module = load_entry(entry, host)
             host.add(module)
             loaded.append(module.name)
-        self.assertEqual(loaded, ["ctrl", "media", "tinypedal", "lights"])
+        self.assertEqual(loaded, ["crewchief", "ctrl", "media", "tinypedal", "lights"])
         buttons = host.get("ctrl")
         from mozauni.telemetry import Common
         host.telemetry._store(None, b"", Common(
@@ -235,6 +235,7 @@ class WindowTest(unittest.TestCase):
             app._show_page("media")
             app._show_page("lmu")
             app._show_page("tinypedal")
+            app._show_page("crewchief")
             app._show_page("base")
             lights = app.lights_form.collect()
             self.assertEqual(lights["brightness"]["level"], 15)

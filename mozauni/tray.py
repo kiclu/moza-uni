@@ -103,6 +103,10 @@ class TrayIcon:
                 "Overlays", lambda: self._toggle("tinypedal"),
                 checked=lambda _item: sup.tinypedal.enabled(),
             ),
+            pystray.MenuItem(
+                "Spotter", lambda: self._toggle("crewchief"),
+                checked=lambda _item: sup.crewchief.enabled(),
+            ),
             pystray.Menu.SEPARATOR,
             pystray.MenuItem("Open log", self._open_log),
             pystray.MenuItem("Quit", self._quit),
@@ -118,6 +122,7 @@ class TrayIcon:
             sup.ctrl.status(), sup.ctrl.enabled(),
             sup.media.status(), sup.media.enabled(),
             sup.tinypedal.status(), sup.tinypedal.enabled(),
+            sup.crewchief.status(), sup.crewchief.enabled(),
         )
 
     def _toggle(self, name: str) -> None:

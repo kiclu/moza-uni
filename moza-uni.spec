@@ -17,7 +17,7 @@ def collect_tree(src: Path, dest_root: str):
     for dirpath, dirnames, filenames in os.walk(src):
         dirnames[:] = [d for d in dirnames if d not in skip_dirs and not d.startswith(".")]
         for name in filenames:
-            if not name.endswith((".py", ".json")):
+            if not name.endswith((".py", ".json", ".txt")):
                 continue
             full = Path(dirpath) / name
             rel_parent = full.relative_to(src).parent.as_posix()
@@ -73,8 +73,11 @@ hiddenimports = [
     "PIL.ImageDraw",
     "pycaw",
     "pycaw.pycaw",
+    "winsound",
     "comtypes",
     "comtypes.client",
+    "comtypes.gen.SpeechLib",
+    "comtypes.gen._C866CA3A_32F7_11D2_9602_00C04F8EE628_0_5_4",
     "pyaccsharedmemory",
     "customtkinter",
     "darkdetect",
