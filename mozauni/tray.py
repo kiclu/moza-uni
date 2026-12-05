@@ -99,6 +99,10 @@ class TrayIcon:
                 "LMU buttons", lambda: self._toggle("ctrl"),
                 checked=lambda _item: sup.ctrl.enabled(),
             ),
+            pystray.MenuItem(
+                "Overlays", lambda: self._toggle("tinypedal"),
+                checked=lambda _item: sup.tinypedal.enabled(),
+            ),
             pystray.Menu.SEPARATOR,
             pystray.MenuItem("Open log", self._open_log),
             pystray.MenuItem("Quit", self._quit),
@@ -113,6 +117,7 @@ class TrayIcon:
             sup.lights.status(), sup.lights.enabled(),
             sup.ctrl.status(), sup.ctrl.enabled(),
             sup.media.status(), sup.media.enabled(),
+            sup.tinypedal.status(), sup.tinypedal.enabled(),
         )
 
     def _toggle(self, name: str) -> None:

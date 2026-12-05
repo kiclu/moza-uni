@@ -52,6 +52,7 @@ class HomeTest(unittest.TestCase):
         self.assertTrue(hostconfig.ctrl_path().is_file())
         self.assertTrue(hostconfig.module_enabled("lights"))
         self.assertTrue(hostconfig.module_enabled("media"))
+        self.assertFalse(hostconfig.module_enabled("tinypedal"))
         media = json.loads(hostconfig.media_path().read_text(encoding="utf-8"))
         self.assertEqual(media["controls"]["media_up"], 4)
         self.assertEqual(media["controls"]["media_down"], 6)
@@ -65,6 +66,7 @@ class HomeTest(unittest.TestCase):
         self.assertFalse(hostconfig.module_enabled("lights"))
         self.assertFalse(hostconfig.module_enabled("media"))
         self.assertFalse(hostconfig.module_enabled("ctrl"))
+        self.assertFalse(hostconfig.module_enabled("tinypedal"))
         # A second launch must not reset the switches or the copied stick bindings.
         self.assertFalse(hostconfig.ensure_config())
         self.assertFalse(hostconfig.module_enabled("lights"))
@@ -81,22 +83,52 @@ class HomeTest(unittest.TestCase):
                 "ctrl": {"enabled": False},
             },
         })
-        from mozauni.modules import CtrlModule, LightsModule, MediaModule
+        from mozauni.modules import CtrlModule, LightsModule, MediaModule, TinyPedalModule
         lights = LightsModule()
         media = MediaModule()
         ctrl = CtrlModule()
+        tinypedal = TinyPedalModule()
         lights.start()
         media.start()
         ctrl.start()
+        tinypedal.start()
         self.assertFalse(lights.is_alive())
         self.assertFalse(media.is_alive())
         self.assertFalse(ctrl.is_alive())
+        self.assertFalse(tinypedal.is_alive())
         self.assertEqual(lights.status(), "disabled")
         self.assertEqual(media.status(), "disabled")
         self.assertEqual(ctrl.status(), "disabled")
+        self.assertEqual(tinypedal.status(), "disabled")
         lights.stop()
         media.stop()
         ctrl.stop()
+        tinypedal.stop()
+
+    def test_modules_are_separate_folders_on_one_bus(self) -> None:
+        from mozauni.loader import Host, load_entry
+        from mozauni.paths import modules_dir
+
+        host = Host()
+        loaded = []
+        for folder in sorted(path for path in modules_dir().iterdir() if path.is_dir()):
+            entry = folder / "module.py"
+            self.assertTrue(entry.is_file(), folder.name)
+            self.assertTrue((folder / "__main__.py").is_file(), folder.name)
+            module = load_entry(entry, host)
+            host.add(module)
+            loaded.append(module.name)
+        self.assertEqual(loaded, ["ctrl", "media", "tinypedal", "lights"])
+        buttons = host.get("ctrl")
+        from mozauni.telemetry import Common
+        host.telemetry._store(None, b"", Common(
+            connected=True, sim="lmu", car="oreca 07", car_class="LMP2",
+        ))
+        self.assertEqual(buttons._session(), ("oreca 07", "LMP2"))
+        host.telemetry._store(None, b"", Common(connected=True, sim="acc"))
+        self.assertEqual(buttons._session(), ("", ""))
+        host.telemetry._store(None, b"", Common())
+        self.assertIsNone(buttons._session())
 
 
 class SettingsRoundTripTest(unittest.TestCase):
@@ -175,6 +207,7 @@ class WindowTest(unittest.TestCase):
         self._old = os.environ.get("MOZA_UNI_HOME")
         self.home = Path(tempfile.mkdtemp(prefix="moza-uni-gui-"))
         os.environ["MOZA_UNI_HOME"] = str(self.home)
+        os.environ["MOZA_UNI_SKIP_TINYPEDAL_UI"] = "1"
         hostconfig.ensure_config()
         hostconfig.set_module_enabled("lights", False)
         hostconfig.set_module_enabled("media", False)
@@ -185,6 +218,7 @@ class WindowTest(unittest.TestCase):
             os.environ.pop("MOZA_UNI_HOME", None)
         else:
             os.environ["MOZA_UNI_HOME"] = self._old
+        os.environ.pop("MOZA_UNI_SKIP_TINYPEDAL_UI", None)
         shutil.rmtree(self.home, ignore_errors=True)
 
     def test_window_loads_both_configs(self) -> None:
@@ -200,6 +234,7 @@ class WindowTest(unittest.TestCase):
             app._show_page("lights")
             app._show_page("media")
             app._show_page("lmu")
+            app._show_page("tinypedal")
             app._show_page("base")
             lights = app.lights_form.collect()
             self.assertEqual(lights["brightness"]["level"], 15)

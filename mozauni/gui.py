@@ -253,6 +253,7 @@ class SettingsApp:
         self._nav_button("lights", "Wheel lights")
         self._nav_button("media", "Media")
         self._nav_button("lmu", "LMU buttons")
+        self._nav_button("tinypedal", "Overlays")
         from mozauni.device_pages import DevicePages
         self.devices = DevicePages(self)
         self.devices.install()
@@ -352,7 +353,10 @@ class SettingsApp:
         foot = ctk.CTkFrame(side, fg_color="transparent")
         foot.pack(side="bottom", fill="x", padx=14, pady=16)
         self._side_lines: dict[str, tuple[ctk.CTkFrame, ctk.CTkLabel]] = {}
-        for key, title in (("lights", "Wheel lights"), ("media", "Media"), ("ctrl", "LMU buttons")):
+        for key, title in (
+            ("lights", "Wheel lights"), ("media", "Media"),
+            ("ctrl", "LMU buttons"), ("tinypedal", "Overlays"),
+        ):
             line = ctk.CTkFrame(foot, fg_color="transparent")
             line.pack(fill="x", pady=2)
             dot = ctk.CTkFrame(line, width=8, height=8, corner_radius=4, fg_color=MUTED)
@@ -408,6 +412,8 @@ class SettingsApp:
             self._build_media()
             if self._media_data is not None:
                 self._load_media(self._media_data)
+        elif name == "tinypedal":
+            self._build_tinypedal()
         elif name == "lmu":
             self._build_ctrl()
             if self._ctrl_data is not None:
@@ -515,6 +521,12 @@ class SettingsApp:
                 pip.pack(side="left", padx=1)
                 pip.pack_propagate(False)
             return
+        if name == "tinypedal":
+            for color in (ORANGE, "#3A3A3A", "#3A3A3A", ORANGE):
+                pip = ctk.CTkFrame(row, width=10, height=14, corner_radius=2, fg_color=color)
+                pip.pack(side="left", padx=1)
+                pip.pack_propagate(False)
+            return
         if name == "media":
             for height, color in ((6, "#5A5A5A"), (11, "#C4C4C4"), (16, ORANGE)):
                 pip = ctk.CTkFrame(row, width=6, height=height, corner_radius=2, fg_color=color)
@@ -558,7 +570,7 @@ class SettingsApp:
         self._nav_button("home", "Home")
         page = self._page("home")
         self._header(page, "Home",
-                     "Three jobs, one program. Turn any of them off and the others keep running. "
+                     "Turn any job off and the others keep running. "
                      "Closing this window leaves Uni in the tray.")
         body = ctk.CTkFrame(page, fg_color=BG)
         body.pack(fill="both", expand=True, padx=32, pady=(12, 24))
@@ -580,6 +592,10 @@ class SettingsApp:
              "Volume, the next track, and play/pause from the left stick. "
              "This does not use the wheel's light port, so it keeps working when the lights are off.",
              1, 0, 2, (0, 0)),
+            ("tinypedal", "Overlays",
+             "Lap timing, fuel, and the other overlays, drawn by Uni on top of the sim. "
+             "Choose them on the Overlays page.",
+             2, 0, 2, (0, 0)),
         )
         for name, title, blurb, row_n, column, span, padx in cards:
             outer, inner = self._card_grid(grid)
@@ -626,6 +642,168 @@ class SettingsApp:
         if self._loading:
             return
         hostconfig.set_show_on_start(bool(self._show_var.get()))
+
+    def _build_tinypedal(self) -> None:
+        from mozauni.tinypedal_bridge import APIS, module_label, module_names, read_view, widget_label, widget_names
+
+        page = self._page("tinypedal")
+        self._header(
+            page, "Overlays",
+            "What is drawn on the sim. Positions you already dragged stay where you left them.",
+        )
+        body = self._scroll(page)
+        bar = self._footer(page, "Saving reloads the overlays when they are switched on.")
+        self._ghost(bar, "Revert", self._load_tinypedal, width=110).pack(side="right", padx=(8, 0))
+        self._primary(bar, "Save overlays", self._apply_tinypedal, width=160).pack(side="right")
+
+        view = read_view()
+        self._tp_view = view
+        drive = self._card(body)
+        ctk.CTkLabel(drive, text="On track", font=self.font_head, text_color=TEXT, anchor="w").pack(anchor="w")
+        ctk.CTkLabel(
+            drive, text="The game these overlays follow, and how they sit on the screen.",
+            font=self.font_small, text_color=MUTED, anchor="w",
+        ).pack(anchor="w", pady=(2, 12))
+        game = ctk.CTkFrame(drive, fg_color=CARD)
+        game.pack(fill="x", pady=(0, 8))
+        ctk.CTkLabel(game, text="Game", font=self.font_body, text_color=TEXT).pack(side="left")
+        self._tp_api = tk.StringVar(value=view.get("api") or APIS[0])
+        ctk.CTkComboBox(
+            game, values=list(APIS), variable=self._tp_api, state="readonly",
+            width=280, height=36, corner_radius=8, fg_color=FIELD, border_color=LINE,
+            button_color="#3A3A3A", button_hover_color=ORANGE, dropdown_fg_color=CARD,
+            dropdown_hover_color=RAISED, dropdown_text_color=TEXT, text_color=TEXT, font=self.font_body,
+        ).pack(side="right")
+        self._tp_lock = tk.BooleanVar(value=bool(view.get("lock")))
+        self._tp_hide = tk.BooleanVar(value=bool(view.get("auto_hide")))
+        self._tp_grid = tk.BooleanVar(value=bool(view.get("grid")))
+        self._tp_vr = tk.BooleanVar(value=bool(view.get("vr")))
+        self._tp_combined = tk.BooleanVar(value=bool(view.get("combined")))
+        for title, detail, variable in (
+            ("Lock positions", "Overlays stay where you put them.", self._tp_lock),
+            ("Hide off track", "Hide them in menus and the garage.", self._tp_hide),
+            ("Snap to a grid", "Dragging lines them up.", self._tp_grid),
+            ("VR", "Keep them visible in a headset.", self._tp_vr),
+            ("One window", "Stack the overlays into a single window.", self._tp_combined),
+        ):
+            self._switch_row(drive, title, detail, variable)
+
+        columns = ctk.CTkFrame(body, fg_color="transparent")
+        columns.pack(fill="both", expand=True)
+        columns.columnconfigure(0, weight=3)
+        columns.columnconfigure(1, weight=2)
+        overlays_outer, overlays = self._card_grid(columns)
+        overlays_outer.grid(row=0, column=0, sticky="nsew", padx=(0, 8), pady=(0, 12))
+        modules_outer, modules = self._card_grid(columns)
+        modules_outer.grid(row=0, column=1, sticky="nsew", padx=(8, 0), pady=(0, 12))
+
+        ctk.CTkLabel(overlays, text="Overlays", font=self.font_head, text_color=TEXT, anchor="w").pack(anchor="w")
+        self._tp_filter = tk.StringVar()
+        search = ctk.CTkEntry(
+            overlays, textvariable=self._tp_filter, height=36, corner_radius=8,
+            fg_color=FIELD, border_color=LINE, text_color=TEXT, font=self.font_body,
+            placeholder_text="Find an overlay",
+        )
+        search.pack(fill="x", pady=(10, 8))
+        search.bind("<KeyRelease>", lambda _event: self._filter_overlays())
+        grid = ctk.CTkFrame(overlays, fg_color=CARD)
+        grid.pack(fill="x")
+        grid.columnconfigure(0, weight=1)
+        grid.columnconfigure(1, weight=1)
+        self._tp_grid_host = grid
+        self._tp_widgets: dict[str, tk.BooleanVar] = {}
+        self._tp_cells: list[tuple[str, ctk.CTkFrame]] = []
+        enabled = view.get("widgets") or {}
+        for name in widget_names():
+            cell = ctk.CTkFrame(grid, fg_color=CARD)
+            var = tk.BooleanVar(value=bool(enabled.get(name)))
+            self._tp_widgets[name] = var
+            ctk.CTkLabel(cell, text=widget_label(name), font=self.font_body, text_color=TEXT, anchor="w").pack(side="left")
+            self._switch(cell, var).pack(side="right")
+            self._tp_cells.append((name, cell))
+        self._filter_overlays()
+
+        ctk.CTkLabel(modules, text="Background", font=self.font_head, text_color=TEXT, anchor="w").pack(anchor="w")
+        ctk.CTkLabel(
+            modules, text="Timing, fuel, and the other work behind the overlays.",
+            font=self.font_small, text_color=MUTED, anchor="w", justify="left", wraplength=280,
+        ).pack(anchor="w", pady=(2, 10))
+        self._tp_modules: dict[str, tk.BooleanVar] = {}
+        module_on = view.get("modules") or {}
+        for name in module_names():
+            var = tk.BooleanVar(value=bool(module_on.get(name)))
+            self._tp_modules[name] = var
+            self._switch_row(modules, module_label(name), "", var)
+
+    def _filter_overlays(self) -> None:
+        needle = self._tp_filter.get().strip().lower()
+        shown = []
+        for name, cell in self._tp_cells:
+            label = name.replace("_", " ")
+            if not needle or needle in label or needle in name:
+                shown.append(cell)
+            else:
+                cell.grid_remove()
+        for index, cell in enumerate(shown):
+            cell.grid(
+                row=index // 2, column=index % 2, sticky="ew",
+                padx=(0, 12) if index % 2 == 0 else (12, 0), pady=3,
+            )
+
+    def _load_tinypedal(self) -> None:
+        from mozauni.tinypedal_bridge import read_view
+        view = read_view()
+        self._tp_view = view
+        self._loading = True
+        try:
+            self._tp_api.set(view.get("api") or self._tp_api.get())
+            self._tp_lock.set(bool(view.get("lock")))
+            self._tp_hide.set(bool(view.get("auto_hide")))
+            self._tp_grid.set(bool(view.get("grid")))
+            self._tp_vr.set(bool(view.get("vr")))
+            self._tp_combined.set(bool(view.get("combined")))
+            widgets = view.get("widgets") or {}
+            for name, var in self._tp_widgets.items():
+                var.set(bool(widgets.get(name)))
+            modules = view.get("modules") or {}
+            for name, var in self._tp_modules.items():
+                var.set(bool(modules.get(name)))
+        finally:
+            self._loading = False
+
+    def _apply_tinypedal(self) -> None:
+        from mozauni.paths import tinypedal_data_root
+        from mozauni.tinypedal_bridge import save_view
+        from mozauni.tinypedal_host import request_reload
+
+        view = dict(self._tp_view)
+        view.pop("show_window", None)
+        view["api"] = self._tp_api.get()
+        view["lock"] = bool(self._tp_lock.get())
+        view["auto_hide"] = bool(self._tp_hide.get())
+        view["grid"] = bool(self._tp_grid.get())
+        view["vr"] = bool(self._tp_vr.get())
+        view["combined"] = bool(self._tp_combined.get())
+        view["widgets"] = {name: bool(var.get()) for name, var in self._tp_widgets.items()}
+        view["modules"] = {name: bool(var.get()) for name, var in self._tp_modules.items()}
+        try:
+            save_view(tinypedal_data_root(), view)
+        except OSError as exc:
+            messagebox.showerror("MOZA Uni", f"Could not save the overlays:\n{exc}", parent=self.root)
+            return
+        self._tp_view = view
+        if self.supervisor.tinypedal.is_alive():
+            request_reload()
+
+    def _switch_row(self, parent, title: str, detail: str, variable) -> None:
+        row = ctk.CTkFrame(parent, fg_color=CARD)
+        row.pack(fill="x", pady=(0, 10))
+        text = ctk.CTkFrame(row, fg_color=CARD)
+        text.pack(side="left", fill="x", expand=True)
+        ctk.CTkLabel(text, text=title, font=self.font_body, text_color=TEXT, anchor="w").pack(anchor="w")
+        if detail:
+            ctk.CTkLabel(text, text=detail, font=self.font_small, text_color=MUTED, anchor="w").pack(anchor="w")
+        self._switch(row, variable).pack(side="right", padx=(12, 0))
 
     def _restart(self, name: str) -> None:
         module = self.supervisor.by_name(name)
@@ -2048,6 +2226,7 @@ class SettingsApp:
             self.supervisor.lights.status(), self.supervisor.lights.enabled(),
             self.supervisor.ctrl.status(), self.supervisor.ctrl.enabled(),
             self.supervisor.media.status(), self.supervisor.media.enabled(),
+            self.supervisor.tinypedal.status(), self.supervisor.tinypedal.enabled(),
         )
         if self.status_var.get() != summary:
             self.status_var.set(summary)

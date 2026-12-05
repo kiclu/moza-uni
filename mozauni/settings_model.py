@@ -419,11 +419,16 @@ MEDIA_ADVANCED: tuple[Field, ...] = (
 
 
 def overview_line(lights_status: str, lights_on: bool, ctrl_status: str, ctrl_on: bool,
-                  media_status: str, media_on: bool) -> str:
+                  media_status: str, media_on: bool,
+                  tinypedal_status: str = "disabled", tinypedal_on: bool = False) -> str:
     lights = describe_status(lights_status, lights_on)
     media = describe_status(media_status, media_on)
     ctrl = describe_status(ctrl_status, ctrl_on)
-    return f"Wheel lights: {lights}    ·    Media: {media}    ·    LMU buttons: {ctrl}"
+    overlays = describe_status(tinypedal_status, tinypedal_on)
+    return (
+        f"Wheel lights: {lights}    ·    Media: {media}    ·    "
+        f"LMU buttons: {ctrl}    ·    Overlays: {overlays}"
+    )
 
 
 def _pair_input(channel: str, title: str, sentence: str, group: str) -> dict:

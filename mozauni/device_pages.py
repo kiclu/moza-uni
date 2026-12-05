@@ -14,7 +14,7 @@ import tkinter as tk
 import customtkinter as ctk
 
 from mozauni import hostconfig
-from mozauni.modules import _encoder_index
+from mozauni.rotary import encoder_index as _encoder_index
 from mozauni.gui import (
     BG, CARD, FIELD, LINE, MUTED, ORANGE, ORANGE_HOVER, RAISED, TEXT, quiet_slider,
 )
