@@ -3,6 +3,7 @@
   "modules": {
     "lights": {"enabled": true},
     "ctrl": {"enabled": true},
-    "tinypedal": {"enabled": false}
+    "tinypedal": {"enabled": false},
+    "crewchief": {"enabled": false}
   }
 }

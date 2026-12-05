@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from mozauni.loader import Host, load_modules, prepare_input
 
-_ORDER = ("lights", "media", "ctrl", "tinypedal")
+_ORDER = ("lights", "media", "ctrl", "tinypedal", "crewchief")
 
 
 class Supervisor:
@@ -16,6 +16,7 @@ class Supervisor:
         self.media = self.by_name("media")
         self.ctrl = self.by_name("ctrl")
         self.tinypedal = self.by_name("tinypedal")
+        self.crewchief = self.by_name("crewchief")
 
     def modules(self):
         ordered = [self._by_name[name] for name in _ORDER if name in self._by_name]
