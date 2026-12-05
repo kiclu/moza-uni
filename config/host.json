@@ -2,6 +2,7 @@
   "show_on_start": true,
   "modules": {
     "lights": {"enabled": true},
-    "ctrl": {"enabled": true}
+    "ctrl": {"enabled": true},
+    "tinypedal": {"enabled": false}
   }
 }

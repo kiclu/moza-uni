@@ -26,9 +26,29 @@ def collect_tree(src: Path, dest_root: str):
     return items
 
 
+def collect_named(src: Path, dest_root: str, suffixes: tuple[str, ...]):
+    items = []
+    if not src.is_dir():
+        return items
+    for dirpath, dirnames, filenames in os.walk(src):
+        dirnames[:] = [d for d in dirnames if d not in {".git", "__pycache__"} and not d.startswith(".")]
+        for name in filenames:
+            if not name.lower().endswith(suffixes):
+                continue
+            full = Path(dirpath) / name
+            rel_parent = full.relative_to(src).parent.as_posix()
+            dest = dest_root if rel_parent == "." else f"{dest_root}/{rel_parent}"
+            items.append((str(full), dest))
+    return items
+
+
 datas = []
+datas += collect_tree(ROOT / "modules", "modules")
 datas += collect_tree(PROJECTS / "moza-lights", "vendor/moza-lights")
 datas += collect_tree(PROJECTS / "moza-ctrl", "vendor/moza-ctrl")
+_tp = PROJECTS / "TinyPedal"
+datas += collect_tree(_tp, "vendor/TinyPedal")
+datas += collect_named(_tp / "images", "vendor/TinyPedal/images", (".png", ".ico"))
 for name in ("host.json", "lights.json", "ctrl.json", "media.json"):
     datas.append((str(ROOT / "config" / name), "config"))
 
@@ -58,7 +78,20 @@ hiddenimports = [
     "pyaccsharedmemory",
     "customtkinter",
     "darkdetect",
+    "psutil",
+    "PySide6",
+    "PySide6.QtCore",
+    "PySide6.QtGui",
+    "PySide6.QtWidgets",
+    "PySide6.QtMultimedia",
 ]
+try:
+    pyside_datas, pyside_bins, pyside_hidden = collect_all("PySide6")
+    datas += pyside_datas
+    binaries += pyside_bins
+    hiddenimports += pyside_hidden
+except Exception:
+    pass
 try:
     ctk_datas, ctk_bins, ctk_hidden = collect_all("customtkinter")
     datas += ctk_datas

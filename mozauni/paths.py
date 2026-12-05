@@ -56,6 +56,40 @@ def ctrl_root() -> Path:
     return Path(__file__).resolve().parents[2] / "moza-ctrl"
 
 
+def tinypedal_source_root() -> Path:
+    """The TinyPedal package Uni imports. It is not launched as its own program."""
+    override = os.environ.get("TINYPEDAL_HOME")
+    if override and (Path(override) / "tinypedal" / "__init__.py").is_file():
+        return Path(override)
+    if frozen():
+        bundled = _bundle_root() / "vendor" / "TinyPedal"
+        if (bundled / "tinypedal" / "__init__.py").is_file():
+            return bundled
+    return Path(__file__).resolve().parents[2] / "TinyPedal"
+
+
+def tinypedal_data_root() -> Path:
+    """Where overlay positions and the preset already live.
+
+    The desktop install keeps the layouts you dragged into place. The source
+    checkout is used when that folder is not there.
+    """
+    override = os.environ.get("TINYPEDAL_HOME")
+    if override and (Path(override) / "settings" / "default.json").is_file():
+        return Path(override)
+    desktop = Path.home() / "Desktop" / "TinyPedal"
+    if (desktop / "settings" / "default.json").is_file():
+        return desktop
+    return tinypedal_source_root()
+
+
+def modules_dir() -> Path:
+    """Folders such as ``modules/lmu-buttons``, each with its own ``module.py``."""
+    if frozen():
+        return _bundle_root() / "modules"
+    return Path(__file__).resolve().parents[1] / "modules"
+
+
 def ensure_import_paths() -> None:
     """Put both projects on ``sys.path`` so their packages import as usual."""
     for root in (str(lights_root()), str(ctrl_root())):

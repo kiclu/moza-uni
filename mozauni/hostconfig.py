@@ -20,7 +20,7 @@ CTRL_NAME = "ctrl.json"
 MEDIA_NAME = "media.json"
 PROFILE_NAME = "profile.json"
 
-MODULE_NAMES = ("lights", "media", "ctrl")
+MODULE_NAMES = ("lights", "media", "ctrl", "tinypedal")
 
 DEFAULT_HOST = {
     "show_on_start": True,
@@ -28,6 +28,7 @@ DEFAULT_HOST = {
         "lights": {"enabled": True},
         "media": {"enabled": True},
         "ctrl": {"enabled": True},
+        "tinypedal": {"enabled": False},
     },
 }
 
@@ -158,7 +159,8 @@ def load_host() -> dict:
         if not isinstance(entry, dict):
             entry = {}
             modules[name] = entry
-        entry["enabled"] = bool(entry.get("enabled", True))
+        fallback = bool(DEFAULT_HOST["modules"].get(name, {}).get("enabled", True))
+        entry["enabled"] = bool(entry.get("enabled", fallback))
     data["show_on_start"] = bool(data.get("show_on_start", True))
     return data
 

@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import signal
 import sys
 import tkinter as tk
@@ -29,11 +30,13 @@ def main(argv: list[str] | None = None) -> int:
     first_run = hostconfig.ensure_config()
     setup_logging()
     supervisor = Supervisor()
-    supervisor.start_enabled()
 
     root = tk.Tk()
     # Withdrawing before the window is built avoids a flash when we start hidden.
     root.withdraw()
+    from mozauni.tinypedal_host import attach
+    attach(root)
+    supervisor.start_enabled()
     app = SettingsApp(root, supervisor, tray_ok=tray_available())
 
     def request_quit() -> None:
@@ -60,6 +63,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.show or first_run or hostconfig.show_on_start():
         app.show()
+    page = os.environ.get("MOZA_UNI_PAGE")
+    if page:
+        root.after(200, lambda name=page: app._show_page(name))
 
     def _poll_signals() -> None:
         # Tk's main loop does not return to Python often enough for Ctrl+C
