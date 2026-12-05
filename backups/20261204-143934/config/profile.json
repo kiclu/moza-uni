@@ -1,0 +1,1400 @@
+{
+  "version": 3,
+  "sims": {
+    "lmu": {
+      "profile": {
+        "source": {
+          "kind": "pit-house-preset",
+          "note": "Last presets Pit House had saved for this rig while it was running on 2026-12-01. Auto-load is on. These are the saved profiles, copied from Documents/MOZA Pit House/Presets. The wheelbase itself could not be read because Pit House held COM3. python tools/read_settings.py refreshes moza/data/device_settings.json once Pit House is closed.",
+          "base": {
+            "name": "R3-LMU-NEW",
+            "id": "34bcbf29-bf92-447d-9ded-fad9980bef9d",
+            "device_type": "Motor",
+            "devices": [
+              "R3"
+            ],
+            "games": {
+              "21": {
+                "cars": []
+              }
+            },
+            "last_modified": "2026-11-18T10:39:08"
+          },
+          "wheel": {
+            "name": "KS-LMU-v1",
+            "id": "18162389-a155-4f49-9995-f6ddc0afb1d0",
+            "device_type": "Steering Wheel",
+            "devices": [
+              "KS"
+            ],
+            "games": {
+              "21": {
+                "cars": []
+              }
+            },
+            "last_modified": "2026-11-22T22:17:31"
+          },
+          "pedals": {
+            "name": "LMU-v2",
+            "id": "4432557c-2450-4907-ae35-44a8e4fdaf0f",
+            "device_type": "Pedals",
+            "devices": [
+              "SR-P Lite"
+            ],
+            "games": {
+              "21": {
+                "cars": []
+              }
+            },
+            "last_modified": "2026-08-19T16:58:24"
+          }
+        },
+        "base": {
+          "steering_angle_deg": 900,
+          "game_steering_angle_deg": 900,
+          "game_ffb_percent": 100,
+          "max_torque_percent": 100,
+          "ffb_reversal": false,
+          "interpolation": 50,
+          "max_wheel_speed_percent": 200,
+          "hands_off": false,
+          "hands_off_mode": 2,
+          "damper_percent": 100,
+          "friction_percent": 100,
+          "inertia_percent": 300,
+          "spring_percent": 0,
+          "speed_damping_percent": 0,
+          "speed_damping_start_kmh": 0,
+          "soft_limit_strength_percent": 100,
+          "soft_limit_game_force": 0,
+          "game_spring_percent": 0,
+          "game_damper_percent": 100,
+          "game_inertia_percent": 100,
+          "game_friction_percent": 100,
+          "road_filter": 50,
+          "equalizer_percent": {
+            "5hz": 110,
+            "10hz": 120,
+            "15hz": 120,
+            "25hz": 110,
+            "30hz": 100,
+            "40hz": 80,
+            "50hz": 70,
+            "60hz": 50,
+            "80hz": 40,
+            "100hz": 20
+          },
+          "ffb_curve": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 96,
+              "y": 100
+            },
+            {
+              "x": 97,
+              "y": 100
+            },
+            {
+              "x": 98,
+              "y": 100
+            },
+            {
+              "x": 99,
+              "y": 100
+            },
+            {
+              "x": 100,
+              "y": 100
+            }
+          ],
+          "gear_shift_vibration": false,
+          "engine_vibration": false,
+          "abs_vibration": false
+        },
+        "wheel": {
+          "paddle_mode": 2,
+          "clutch_bite_percent": 50,
+          "rpm_brightness_percent": 80,
+          "button_brightness_percent": 100,
+          "rpm_mode": 1,
+          "button_mode": 1,
+          "rpm_standby": 0,
+          "button_standby": 0,
+          "knob_mode": 0
+        },
+        "pedals": {
+          "brake_cut": 0,
+          "brake_cut_threshold_percent": 3,
+          "throttle_curve": [
+            20,
+            40,
+            60,
+            80,
+            100
+          ],
+          "brake_curve": [
+            20,
+            40,
+            60,
+            80,
+            100
+          ],
+          "clutch_curve": [
+            20,
+            40,
+            60,
+            80,
+            100
+          ],
+          "throttle_reverse": 0,
+          "brake_reverse": 0,
+          "clutch_reverse": 0
+        },
+        "presets": {
+          "base": {
+            "absVibrationAmp": 50,
+            "absVibrationFreq": 15,
+            "absVibrationSwitch": false,
+            "constForceExtraMode": 100,
+            "engineVibrationAmp": 50,
+            "engineVibrationFreq": 100,
+            "engineVibrationSwitch": false,
+            "equalizerAmp100": 20,
+            "equalizerGain1": 120,
+            "equalizerGain2": 120,
+            "equalizerGain3": 110,
+            "equalizerGain4": 80,
+            "equalizerGain5": 50,
+            "equalizerGain6": 20,
+            "gameForceFeedbackFilter": 50,
+            "gameForceFeedbackReversal": false,
+            "gameForceFeedbackStrength": 100,
+            "gearShiftVibrationAmp": 100,
+            "gearShiftVibrationFreq": 50,
+            "gearShiftVibrationSwitch": false,
+            "initialSpeedDependentDamping": 0,
+            "maximumGameSteeringAngle": 450,
+            "maximumSteeringAngle": 450,
+            "maximumSteeringSpeed": 200,
+            "maximumTorque": 100,
+            "mechanicalDamper": 80,
+            "mechanicalFriction": 70,
+            "mechanicalSpringStrength": 0,
+            "naturalInertiaV2": 300,
+            "roadEqLevel": 1,
+            "roadEqualizerVersion": 3,
+            "roadGainV3_1": 110,
+            "roadGainV3_2": 120,
+            "roadGainV3_3": 120,
+            "roadGainV3_4": 110,
+            "roadGainV3_5": 100,
+            "roadGainV3_6": 80,
+            "roadGainV3_7": 70,
+            "roadGainV3_8": 50,
+            "roadGainV3_9": 40,
+            "safeDrivingEnabled": true,
+            "safeDrivingMode": 2,
+            "setGameDampingValue": 100,
+            "setGameFrictionValue": 100,
+            "setGameInertiaValue": 100,
+            "setGameSpringValue": 0,
+            "softLimitGameForceStrength": 0,
+            "softLimitStrength": 100,
+            "speedDependentDamping": 50,
+            "version": 2,
+            "forceFeedbackCurve": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 15
+              },
+              {
+                "x": 27,
+                "y": 40
+              },
+              {
+                "x": 48,
+                "y": 60
+              },
+              {
+                "x": 72,
+                "y": 80
+              },
+              {
+                "x": 0,
+                "y": 100
+              }
+            ]
+          },
+          "wheel": {
+            "atmosphereLedEffects": [],
+            "bondingPiont": 50,
+            "buttonGroupStandbyBreathInterval": 3000,
+            "buttonGroupStandbyColoredInterval": 3000,
+            "buttonGroupStandbyModeV2": 0,
+            "buttonGroupStandbyPulseInterval": 3000,
+            "buttonGroupStandbyQuicksandInterval": 3000,
+            "buttonGroupStandbyRainbowInterval": 3000,
+            "buttonGroupState": 1,
+            "buttonLedEffects": [
+              {
+                "blinkInterval": 100,
+                "colors": [
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00"
+                ],
+                "count": 2,
+                "createTime": "2025-05-07 12:00:00",
+                "enabled": true,
+                "id": "1fb34079-bf76-46e4-ae53-94f13dfc6dea",
+                "name": "ABS Active",
+                "priority": 1,
+                "startPos": 1,
+                "telemetryType": "v1/gameData/ABSActive",
+                "type": "whether_single_color",
+                "version": "v1.0.0"
+              },
+              {
+                "blinkInterval": 100,
+                "colors": [
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00"
+                ],
+                "count": 1,
+                "createTime": "2025-05-07 12:00:00",
+                "enabled": true,
+                "id": "a68ce360-471f-4ba7-a33c-735dc3664954",
+                "name": "ABS Active",
+                "priority": 0,
+                "startPos": 9,
+                "telemetryType": "v1/gameData/ABSActive",
+                "type": "whether_single_color",
+                "version": "v1.0.0"
+              }
+            ],
+            "indicatorGroupStandbyBreathInterval": 3000,
+            "indicatorGroupStandbyColoredInterval": 3000,
+            "indicatorGroupStandbyModeV2": 0,
+            "indicatorGroupStandbyPulseInterval": 3000,
+            "indicatorGroupStandbyQuicksandInterval": 3000,
+            "indicatorGroupStandbyRainbowInterval": 3000,
+            "indicatorGroupState": 1,
+            "indicatorLedEffects": [
+              {
+                "absoluteValues": [
+                  6300,
+                  6600,
+                  6800,
+                  7100,
+                  7300,
+                  7300,
+                  7400,
+                  7500,
+                  7700,
+                  7800
+                ],
+                "blinkColors": [
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff0000"
+                ],
+                "blinkInterval": 125,
+                "blinkThreshold_absolute": 8400,
+                "blinkThreshold_percentage": 94,
+                "colors": [
+                  "#00ff00",
+                  "#00ff00",
+                  "#00ff00",
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff00ff",
+                  "#ff00ff",
+                  "#ff00ff"
+                ],
+                "count": 10,
+                "createTime": "2025-05-07 12:00:00",
+                "dataMode": 0,
+                "enabled": true,
+                "id": "79d5edc7-aad3-4a06-9b40-e40c97c970d2",
+                "max_value": 20000,
+                "min_value": 1000,
+                "name": "RPM(Standard color)",
+                "percentages": [
+                  75,
+                  79,
+                  82,
+                  85,
+                  87,
+                  88,
+                  89,
+                  90,
+                  92,
+                  94
+                ],
+                "priority": 0,
+                "range": [
+                  0,
+                  20000
+                ],
+                "startPos": 1,
+                "telemetryType": "v1/gameData/CarSettings_CurrentDisplayedRPMPercent",
+                "type": "value_single_color",
+                "useForAllLeds": false,
+                "version": "v1.0.0"
+              }
+            ],
+            "keyCombination": 212,
+            "knobLedEffects": [],
+            "knobMode": 0,
+            "newButtonGroupBrightness": 100,
+            "newIndicatorGroupBrightness": 80,
+            "paddleMode": 2,
+            "rotaryModeSwitch1": 1,
+            "rotaryModeSwitch2": 1,
+            "rotaryModeSwitch3": 1,
+            "standbyModeButtonBreathColors": [
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC"
+            ],
+            "standbyModeButtonLightOnColors": [
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff"
+            ],
+            "standbyModeIndicatorBreathColors": [
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff"
+            ],
+            "standbyModeIndicatorLightOnColors": [
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC"
+            ],
+            "version": 2
+          },
+          "pedals": {
+            "brake_cut_enable": 0,
+            "brake_cut_threshold_percent": 3,
+            "brake_max": 100,
+            "brake_min": 0,
+            "brake_nonlinear1": 20,
+            "brake_nonlinear2": 40,
+            "brake_nonlinear3": 60,
+            "brake_nonlinear4": 80,
+            "brake_nonlinear5": 100,
+            "brake_outdir": 0,
+            "clutch_max": 100,
+            "clutch_min": 0,
+            "clutch_nonlinear1": 20,
+            "clutch_nonlinear2": 40,
+            "clutch_nonlinear3": 60,
+            "clutch_nonlinear4": 80,
+            "clutch_nonlinear5": 100,
+            "clutch_outdir": 0,
+            "throttle_max": 100,
+            "throttle_min": 0,
+            "throttle_nonlinear1": 20,
+            "throttle_nonlinear2": 40,
+            "throttle_nonlinear3": 60,
+            "throttle_nonlinear4": 80,
+            "throttle_nonlinear5": 100,
+            "throttle_outdir": 0,
+            "version": 2
+          }
+        }
+      },
+      "cars": {},
+      "classes": {
+        "lmp2": {
+          "source": {
+            "kind": "pit-house-preset",
+            "note": "Last presets Pit House had saved for this rig while it was running on 2026-12-01. Auto-load is on. These are the saved profiles, copied from Documents/MOZA Pit House/Presets. The wheelbase itself could not be read because Pit House held COM3. python tools/read_settings.py refreshes moza/data/device_settings.json once Pit House is closed.",
+            "base": {
+              "name": "R3-LMU-NEW",
+              "id": "34bcbf29-bf92-447d-9ded-fad9980bef9d",
+              "device_type": "Motor",
+              "devices": [
+                "R3"
+              ],
+              "games": {
+                "21": {
+                  "cars": []
+                }
+              },
+              "last_modified": "2026-11-18T10:39:08"
+            },
+            "wheel": {
+              "name": "KS-LMU-v1",
+              "id": "18162389-a155-4f49-9995-f6ddc0afb1d0",
+              "device_type": "Steering Wheel",
+              "devices": [
+                "KS"
+              ],
+              "games": {
+                "21": {
+                  "cars": []
+                }
+              },
+              "last_modified": "2026-11-22T22:17:31"
+            },
+            "pedals": {
+              "name": "LMU-v2",
+              "id": "4432557c-2450-4907-ae35-44a8e4fdaf0f",
+              "device_type": "Pedals",
+              "devices": [
+                "SR-P Lite"
+              ],
+              "games": {
+                "21": {
+                  "cars": []
+                }
+              },
+              "last_modified": "2026-08-19T16:58:24"
+            }
+          },
+          "base": {
+            "steering_angle_deg": 900,
+            "game_steering_angle_deg": 900,
+            "game_ffb_percent": 100,
+            "max_torque_percent": 100,
+            "ffb_reversal": false,
+            "interpolation": 50,
+            "max_wheel_speed_percent": 200,
+            "hands_off": false,
+            "hands_off_mode": 2,
+            "damper_percent": 100,
+            "friction_percent": 100,
+            "inertia_percent": 300,
+            "spring_percent": 0,
+            "speed_damping_percent": 0,
+            "speed_damping_start_kmh": 0,
+            "soft_limit_strength_percent": 100,
+            "soft_limit_game_force": 0,
+            "game_spring_percent": 0,
+            "game_damper_percent": 100,
+            "game_inertia_percent": 100,
+            "game_friction_percent": 100,
+            "road_filter": 50,
+            "equalizer_percent": {
+              "5hz": 110,
+              "10hz": 120,
+              "15hz": 120,
+              "25hz": 110,
+              "30hz": 100,
+              "40hz": 80,
+              "50hz": 70,
+              "60hz": 50,
+              "80hz": 40,
+              "100hz": 20
+            },
+            "ffb_curve": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 96,
+                "y": 100
+              },
+              {
+                "x": 97,
+                "y": 100
+              },
+              {
+                "x": 98,
+                "y": 100
+              },
+              {
+                "x": 99,
+                "y": 100
+              },
+              {
+                "x": 100,
+                "y": 100
+              }
+            ],
+            "gear_shift_vibration": false,
+            "engine_vibration": false,
+            "abs_vibration": false
+          },
+          "wheel": {
+            "paddle_mode": 2,
+            "clutch_bite_percent": 50,
+            "rpm_brightness_percent": 80,
+            "button_brightness_percent": 100,
+            "rpm_mode": 1,
+            "button_mode": 1,
+            "rpm_standby": 0,
+            "button_standby": 0,
+            "knob_mode": 0
+          },
+          "pedals": {
+            "brake_cut": 0,
+            "brake_cut_threshold_percent": 3,
+            "throttle_curve": [
+              20,
+              40,
+              60,
+              80,
+              100
+            ],
+            "brake_curve": [
+              20,
+              40,
+              60,
+              80,
+              100
+            ],
+            "clutch_curve": [
+              20,
+              40,
+              60,
+              80,
+              100
+            ],
+            "throttle_reverse": 0,
+            "brake_reverse": 0,
+            "clutch_reverse": 0
+          },
+          "presets": {
+            "base": {
+              "absVibrationAmp": 50,
+              "absVibrationFreq": 15,
+              "absVibrationSwitch": false,
+              "constForceExtraMode": 100,
+              "engineVibrationAmp": 50,
+              "engineVibrationFreq": 100,
+              "engineVibrationSwitch": false,
+              "equalizerAmp100": 20,
+              "equalizerGain1": 120,
+              "equalizerGain2": 120,
+              "equalizerGain3": 110,
+              "equalizerGain4": 80,
+              "equalizerGain5": 50,
+              "equalizerGain6": 20,
+              "gameForceFeedbackFilter": 50,
+              "gameForceFeedbackReversal": false,
+              "gameForceFeedbackStrength": 100,
+              "gearShiftVibrationAmp": 100,
+              "gearShiftVibrationFreq": 50,
+              "gearShiftVibrationSwitch": false,
+              "initialSpeedDependentDamping": 0,
+              "maximumGameSteeringAngle": 450,
+              "maximumSteeringAngle": 450,
+              "maximumSteeringSpeed": 200,
+              "maximumTorque": 100,
+              "mechanicalDamper": 80,
+              "mechanicalFriction": 70,
+              "mechanicalSpringStrength": 0,
+              "naturalInertiaV2": 300,
+              "roadEqLevel": 1,
+              "roadEqualizerVersion": 3,
+              "roadGainV3_1": 110,
+              "roadGainV3_2": 120,
+              "roadGainV3_3": 120,
+              "roadGainV3_4": 110,
+              "roadGainV3_5": 100,
+              "roadGainV3_6": 80,
+              "roadGainV3_7": 70,
+              "roadGainV3_8": 50,
+              "roadGainV3_9": 40,
+              "safeDrivingEnabled": true,
+              "safeDrivingMode": 2,
+              "setGameDampingValue": 100,
+              "setGameFrictionValue": 100,
+              "setGameInertiaValue": 100,
+              "setGameSpringValue": 0,
+              "softLimitGameForceStrength": 0,
+              "softLimitStrength": 100,
+              "speedDependentDamping": 50,
+              "version": 2,
+              "forceFeedbackCurve": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 8,
+                  "y": 15
+                },
+                {
+                  "x": 27,
+                  "y": 40
+                },
+                {
+                  "x": 48,
+                  "y": 60
+                },
+                {
+                  "x": 72,
+                  "y": 80
+                },
+                {
+                  "x": 0,
+                  "y": 100
+                }
+              ]
+            },
+            "wheel": {
+              "atmosphereLedEffects": [],
+              "bondingPiont": 50,
+              "buttonGroupStandbyBreathInterval": 3000,
+              "buttonGroupStandbyColoredInterval": 3000,
+              "buttonGroupStandbyModeV2": 0,
+              "buttonGroupStandbyPulseInterval": 3000,
+              "buttonGroupStandbyQuicksandInterval": 3000,
+              "buttonGroupStandbyRainbowInterval": 3000,
+              "buttonGroupState": 1,
+              "buttonLedEffects": [
+                {
+                  "blinkInterval": 100,
+                  "colors": [
+                    "#ffff00",
+                    "#ffff00",
+                    "#ffff00",
+                    "#ffff00",
+                    "#ffff00",
+                    "#ffff00",
+                    "#ffff00",
+                    "#ffff00",
+                    "#ffff00",
+                    "#ffff00"
+                  ],
+                  "count": 2,
+                  "createTime": "2025-05-07 12:00:00",
+                  "enabled": true,
+                  "id": "1fb34079-bf76-46e4-ae53-94f13dfc6dea",
+                  "name": "ABS Active",
+                  "priority": 1,
+                  "startPos": 1,
+                  "telemetryType": "v1/gameData/ABSActive",
+                  "type": "whether_single_color",
+                  "version": "v1.0.0"
+                },
+                {
+                  "blinkInterval": 100,
+                  "colors": [
+                    "#ffff00",
+                    "#ffff00",
+                    "#ffff00",
+                    "#ffff00",
+                    "#ffff00",
+                    "#ffff00",
+                    "#ffff00",
+                    "#ffff00",
+                    "#ffff00",
+                    "#ffff00"
+                  ],
+                  "count": 1,
+                  "createTime": "2025-05-07 12:00:00",
+                  "enabled": true,
+                  "id": "a68ce360-471f-4ba7-a33c-735dc3664954",
+                  "name": "ABS Active",
+                  "priority": 0,
+                  "startPos": 9,
+                  "telemetryType": "v1/gameData/ABSActive",
+                  "type": "whether_single_color",
+                  "version": "v1.0.0"
+                }
+              ],
+              "indicatorGroupStandbyBreathInterval": 3000,
+              "indicatorGroupStandbyColoredInterval": 3000,
+              "indicatorGroupStandbyModeV2": 0,
+              "indicatorGroupStandbyPulseInterval": 3000,
+              "indicatorGroupStandbyQuicksandInterval": 3000,
+              "indicatorGroupStandbyRainbowInterval": 3000,
+              "indicatorGroupState": 1,
+              "indicatorLedEffects": [
+                {
+                  "absoluteValues": [
+                    6300,
+                    6600,
+                    6800,
+                    7100,
+                    7300,
+                    7300,
+                    7400,
+                    7500,
+                    7700,
+                    7800
+                  ],
+                  "blinkColors": [
+                    "#ff0000",
+                    "#ff0000",
+                    "#ff0000",
+                    "#ff0000",
+                    "#ff0000",
+                    "#ff0000",
+                    "#ff0000",
+                    "#ff0000",
+                    "#ff0000",
+                    "#ff0000"
+                  ],
+                  "blinkInterval": 125,
+                  "blinkThreshold_absolute": 8400,
+                  "blinkThreshold_percentage": 94,
+                  "colors": [
+                    "#00ff00",
+                    "#00ff00",
+                    "#00ff00",
+                    "#ff0000",
+                    "#ff0000",
+                    "#ff0000",
+                    "#ff0000",
+                    "#ff00ff",
+                    "#ff00ff",
+                    "#ff00ff"
+                  ],
+                  "count": 10,
+                  "createTime": "2025-05-07 12:00:00",
+                  "dataMode": 0,
+                  "enabled": true,
+                  "id": "79d5edc7-aad3-4a06-9b40-e40c97c970d2",
+                  "max_value": 20000,
+                  "min_value": 1000,
+                  "name": "RPM(Standard color)",
+                  "percentages": [
+                    75,
+                    79,
+                    82,
+                    85,
+                    87,
+                    88,
+                    89,
+                    90,
+                    92,
+                    94
+                  ],
+                  "priority": 0,
+                  "range": [
+                    0,
+                    20000
+                  ],
+                  "startPos": 1,
+                  "telemetryType": "v1/gameData/CarSettings_CurrentDisplayedRPMPercent",
+                  "type": "value_single_color",
+                  "useForAllLeds": false,
+                  "version": "v1.0.0"
+                }
+              ],
+              "keyCombination": 212,
+              "knobLedEffects": [],
+              "knobMode": 0,
+              "newButtonGroupBrightness": 100,
+              "newIndicatorGroupBrightness": 80,
+              "paddleMode": 2,
+              "rotaryModeSwitch1": 1,
+              "rotaryModeSwitch2": 1,
+              "rotaryModeSwitch3": 1,
+              "standbyModeButtonBreathColors": [
+                "#56F7FC",
+                "#56F7FC",
+                "#56F7FC",
+                "#56F7FC",
+                "#56F7FC",
+                "#56F7FC",
+                "#56F7FC",
+                "#56F7FC",
+                "#56F7FC",
+                "#56F7FC"
+              ],
+              "standbyModeButtonLightOnColors": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff",
+                "#ffffff",
+                "#ffffff",
+                "#ffffff",
+                "#ffffff",
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "standbyModeIndicatorBreathColors": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff",
+                "#ffffff",
+                "#ffffff",
+                "#ffffff",
+                "#ffffff",
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "standbyModeIndicatorLightOnColors": [
+                "#56F7FC",
+                "#56F7FC",
+                "#56F7FC",
+                "#56F7FC",
+                "#56F7FC",
+                "#56F7FC",
+                "#56F7FC",
+                "#56F7FC",
+                "#56F7FC",
+                "#56F7FC"
+              ],
+              "version": 2
+            },
+            "pedals": {
+              "brake_cut_enable": 0,
+              "brake_cut_threshold_percent": 3,
+              "brake_max": 100,
+              "brake_min": 0,
+              "brake_nonlinear1": 20,
+              "brake_nonlinear2": 40,
+              "brake_nonlinear3": 60,
+              "brake_nonlinear4": 80,
+              "brake_nonlinear5": 100,
+              "brake_outdir": 0,
+              "clutch_max": 100,
+              "clutch_min": 0,
+              "clutch_nonlinear1": 20,
+              "clutch_nonlinear2": 40,
+              "clutch_nonlinear3": 60,
+              "clutch_nonlinear4": 80,
+              "clutch_nonlinear5": 100,
+              "clutch_outdir": 0,
+              "throttle_max": 100,
+              "throttle_min": 0,
+              "throttle_nonlinear1": 20,
+              "throttle_nonlinear2": 40,
+              "throttle_nonlinear3": 60,
+              "throttle_nonlinear4": 80,
+              "throttle_nonlinear5": 100,
+              "throttle_outdir": 0,
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    "acc": {
+      "profile": {
+        "source": {
+          "kind": "pit-house-preset",
+          "note": "Last presets Pit House had saved for this rig while it was running on 2026-12-01. Auto-load is on. These are the saved profiles, copied from Documents/MOZA Pit House/Presets. The wheelbase itself could not be read because Pit House held COM3. python tools/read_settings.py refreshes moza/data/device_settings.json once Pit House is closed.",
+          "base": {
+            "name": "R3-LMU-NEW",
+            "id": "34bcbf29-bf92-447d-9ded-fad9980bef9d",
+            "device_type": "Motor",
+            "devices": [
+              "R3"
+            ],
+            "games": {
+              "21": {
+                "cars": []
+              }
+            },
+            "last_modified": "2026-11-18T10:39:08"
+          },
+          "wheel": {
+            "name": "KS-LMU-v1",
+            "id": "18162389-a155-4f49-9995-f6ddc0afb1d0",
+            "device_type": "Steering Wheel",
+            "devices": [
+              "KS"
+            ],
+            "games": {
+              "21": {
+                "cars": []
+              }
+            },
+            "last_modified": "2026-11-22T22:17:31"
+          },
+          "pedals": {
+            "name": "LMU-v2",
+            "id": "4432557c-2450-4907-ae35-44a8e4fdaf0f",
+            "device_type": "Pedals",
+            "devices": [
+              "SR-P Lite"
+            ],
+            "games": {
+              "21": {
+                "cars": []
+              }
+            },
+            "last_modified": "2026-08-19T16:58:24"
+          }
+        },
+        "base": {
+          "steering_angle_deg": 900,
+          "game_steering_angle_deg": 900,
+          "game_ffb_percent": 100,
+          "max_torque_percent": 100,
+          "ffb_reversal": false,
+          "interpolation": 100,
+          "max_wheel_speed_percent": 200,
+          "hands_off": true,
+          "hands_off_mode": 2,
+          "damper_percent": 80,
+          "friction_percent": 70,
+          "inertia_percent": 300,
+          "spring_percent": 0,
+          "speed_damping_percent": 50,
+          "speed_damping_start_kmh": 0,
+          "soft_limit_strength_percent": 100,
+          "soft_limit_game_force": 0,
+          "game_spring_percent": 0,
+          "game_damper_percent": 100,
+          "game_inertia_percent": 100,
+          "game_friction_percent": 100,
+          "road_filter": 50,
+          "equalizer_percent": {
+            "5hz": 110,
+            "10hz": 120,
+            "15hz": 120,
+            "25hz": 110,
+            "30hz": 100,
+            "40hz": 80,
+            "50hz": 70,
+            "60hz": 50,
+            "80hz": 40,
+            "100hz": 20
+          },
+          "ffb_curve": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 8,
+              "y": 15
+            },
+            {
+              "x": 27,
+              "y": 40
+            },
+            {
+              "x": 48,
+              "y": 60
+            },
+            {
+              "x": 72,
+              "y": 80
+            },
+            {
+              "x": 0,
+              "y": 100
+            }
+          ],
+          "gear_shift_vibration": false,
+          "engine_vibration": false,
+          "abs_vibration": false
+        },
+        "wheel": {
+          "paddle_mode": 2,
+          "clutch_bite_percent": 50,
+          "rpm_brightness_percent": 80,
+          "button_brightness_percent": 100,
+          "rpm_mode": 1,
+          "button_mode": 1,
+          "rpm_standby": 0,
+          "button_standby": 0,
+          "knob_mode": 0
+        },
+        "pedals": {
+          "brake_cut": 0,
+          "brake_cut_threshold_percent": 3,
+          "throttle_curve": [
+            20,
+            40,
+            60,
+            80,
+            100
+          ],
+          "brake_curve": [
+            20,
+            40,
+            60,
+            80,
+            100
+          ],
+          "clutch_curve": [
+            20,
+            40,
+            60,
+            80,
+            100
+          ],
+          "throttle_reverse": 0,
+          "brake_reverse": 0,
+          "clutch_reverse": 0
+        },
+        "presets": {
+          "base": {
+            "absVibrationAmp": 50,
+            "absVibrationFreq": 15,
+            "absVibrationSwitch": false,
+            "constForceExtraMode": 100,
+            "engineVibrationAmp": 50,
+            "engineVibrationFreq": 100,
+            "engineVibrationSwitch": false,
+            "equalizerAmp100": 20,
+            "equalizerGain1": 120,
+            "equalizerGain2": 120,
+            "equalizerGain3": 110,
+            "equalizerGain4": 80,
+            "equalizerGain5": 50,
+            "equalizerGain6": 20,
+            "gameForceFeedbackFilter": 50,
+            "gameForceFeedbackReversal": false,
+            "gameForceFeedbackStrength": 100,
+            "gearShiftVibrationAmp": 100,
+            "gearShiftVibrationFreq": 50,
+            "gearShiftVibrationSwitch": false,
+            "initialSpeedDependentDamping": 0,
+            "maximumGameSteeringAngle": 450,
+            "maximumSteeringAngle": 450,
+            "maximumSteeringSpeed": 200,
+            "maximumTorque": 100,
+            "mechanicalDamper": 80,
+            "mechanicalFriction": 70,
+            "mechanicalSpringStrength": 0,
+            "naturalInertiaV2": 300,
+            "roadEqLevel": 1,
+            "roadEqualizerVersion": 3,
+            "roadGainV3_1": 110,
+            "roadGainV3_2": 120,
+            "roadGainV3_3": 120,
+            "roadGainV3_4": 110,
+            "roadGainV3_5": 100,
+            "roadGainV3_6": 80,
+            "roadGainV3_7": 70,
+            "roadGainV3_8": 50,
+            "roadGainV3_9": 40,
+            "safeDrivingEnabled": true,
+            "safeDrivingMode": 2,
+            "setGameDampingValue": 100,
+            "setGameFrictionValue": 100,
+            "setGameInertiaValue": 100,
+            "setGameSpringValue": 0,
+            "softLimitGameForceStrength": 0,
+            "softLimitStrength": 100,
+            "speedDependentDamping": 50,
+            "version": 2,
+            "forceFeedbackCurve": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 15
+              },
+              {
+                "x": 27,
+                "y": 40
+              },
+              {
+                "x": 48,
+                "y": 60
+              },
+              {
+                "x": 72,
+                "y": 80
+              },
+              {
+                "x": 0,
+                "y": 100
+              }
+            ]
+          },
+          "wheel": {
+            "atmosphereLedEffects": [],
+            "bondingPiont": 50,
+            "buttonGroupStandbyBreathInterval": 3000,
+            "buttonGroupStandbyColoredInterval": 3000,
+            "buttonGroupStandbyModeV2": 0,
+            "buttonGroupStandbyPulseInterval": 3000,
+            "buttonGroupStandbyQuicksandInterval": 3000,
+            "buttonGroupStandbyRainbowInterval": 3000,
+            "buttonGroupState": 1,
+            "buttonLedEffects": [
+              {
+                "blinkInterval": 100,
+                "colors": [
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00"
+                ],
+                "count": 2,
+                "createTime": "2025-05-07 12:00:00",
+                "enabled": true,
+                "id": "1fb34079-bf76-46e4-ae53-94f13dfc6dea",
+                "name": "ABS Active",
+                "priority": 1,
+                "startPos": 1,
+                "telemetryType": "v1/gameData/ABSActive",
+                "type": "whether_single_color",
+                "version": "v1.0.0"
+              },
+              {
+                "blinkInterval": 100,
+                "colors": [
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00",
+                  "#ffff00"
+                ],
+                "count": 1,
+                "createTime": "2025-05-07 12:00:00",
+                "enabled": true,
+                "id": "a68ce360-471f-4ba7-a33c-735dc3664954",
+                "name": "ABS Active",
+                "priority": 0,
+                "startPos": 9,
+                "telemetryType": "v1/gameData/ABSActive",
+                "type": "whether_single_color",
+                "version": "v1.0.0"
+              }
+            ],
+            "indicatorGroupStandbyBreathInterval": 3000,
+            "indicatorGroupStandbyColoredInterval": 3000,
+            "indicatorGroupStandbyModeV2": 0,
+            "indicatorGroupStandbyPulseInterval": 3000,
+            "indicatorGroupStandbyQuicksandInterval": 3000,
+            "indicatorGroupStandbyRainbowInterval": 3000,
+            "indicatorGroupState": 1,
+            "indicatorLedEffects": [
+              {
+                "absoluteValues": [
+                  6300,
+                  6600,
+                  6800,
+                  7100,
+                  7300,
+                  7300,
+                  7400,
+                  7500,
+                  7700,
+                  7800
+                ],
+                "blinkColors": [
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff0000"
+                ],
+                "blinkInterval": 125,
+                "blinkThreshold_absolute": 8400,
+                "blinkThreshold_percentage": 94,
+                "colors": [
+                  "#00ff00",
+                  "#00ff00",
+                  "#00ff00",
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff0000",
+                  "#ff00ff",
+                  "#ff00ff",
+                  "#ff00ff"
+                ],
+                "count": 10,
+                "createTime": "2025-05-07 12:00:00",
+                "dataMode": 0,
+                "enabled": true,
+                "id": "79d5edc7-aad3-4a06-9b40-e40c97c970d2",
+                "max_value": 20000,
+                "min_value": 1000,
+                "name": "RPM(Standard color)",
+                "percentages": [
+                  75,
+                  79,
+                  82,
+                  85,
+                  87,
+                  88,
+                  89,
+                  90,
+                  92,
+                  94
+                ],
+                "priority": 0,
+                "range": [
+                  0,
+                  20000
+                ],
+                "startPos": 1,
+                "telemetryType": "v1/gameData/CarSettings_CurrentDisplayedRPMPercent",
+                "type": "value_single_color",
+                "useForAllLeds": false,
+                "version": "v1.0.0"
+              }
+            ],
+            "keyCombination": 212,
+            "knobLedEffects": [],
+            "knobMode": 0,
+            "newButtonGroupBrightness": 100,
+            "newIndicatorGroupBrightness": 80,
+            "paddleMode": 2,
+            "rotaryModeSwitch1": 1,
+            "rotaryModeSwitch2": 1,
+            "rotaryModeSwitch3": 1,
+            "standbyModeButtonBreathColors": [
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC"
+            ],
+            "standbyModeButtonLightOnColors": [
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff"
+            ],
+            "standbyModeIndicatorBreathColors": [
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff",
+              "#ffffff"
+            ],
+            "standbyModeIndicatorLightOnColors": [
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC",
+              "#56F7FC"
+            ],
+            "version": 2
+          },
+          "pedals": {
+            "brake_cut_enable": 0,
+            "brake_cut_threshold_percent": 3,
+            "brake_max": 100,
+            "brake_min": 0,
+            "brake_nonlinear1": 20,
+            "brake_nonlinear2": 40,
+            "brake_nonlinear3": 60,
+            "brake_nonlinear4": 80,
+            "brake_nonlinear5": 100,
+            "brake_outdir": 0,
+            "clutch_max": 100,
+            "clutch_min": 0,
+            "clutch_nonlinear1": 20,
+            "clutch_nonlinear2": 40,
+            "clutch_nonlinear3": 60,
+            "clutch_nonlinear4": 80,
+            "clutch_nonlinear5": 100,
+            "clutch_outdir": 0,
+            "throttle_max": 100,
+            "throttle_min": 0,
+            "throttle_nonlinear1": 20,
+            "throttle_nonlinear2": 40,
+            "throttle_nonlinear3": 60,
+            "throttle_nonlinear4": 80,
+            "throttle_nonlinear5": 100,
+            "throttle_outdir": 0,
+            "version": 2
+          }
+        }
+      },
+      "cars": {},
+      "classes": {}
+    }
+  }
+}

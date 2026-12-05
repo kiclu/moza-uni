@@ -1,0 +1,19 @@
+{
+  "update_hz": 60,
+  "input": {
+    "device_name": "wheel",
+    "device_index": null
+  },
+  "controls": {
+    "media_modifier": 32,
+    "media_hat": null,
+    "media_up": 4,
+    "media_down": 6,
+    "media_left": 7,
+    "media_right": 5,
+    "media_play_pause": 0,
+    "media_volume_repeat": 0.12,
+    "media_volume_app": "spotify",
+    "media_volume_step": 0.04
+  }
+}

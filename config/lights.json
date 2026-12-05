@@ -1,0 +1,83 @@
+{
+  "port": null,
+  "model_override": null,
+  "update_hz": 60,
+  "sims": [
+    "lmu",
+    "acc"
+  ],
+  "session": {
+    "enabled": true,
+    "apply_profile": true
+  },
+  "rpm_indicator_mode": 1,
+  "logging": {
+    "level": "INFO"
+  },
+  "serial": {
+    "dtr": false,
+    "rts": false
+  },
+  "shift_kick": {
+    "enabled": true,
+    "intensity": 2,
+    "debounce_ms": 100,
+    "vibrate_on_neutral": true
+  },
+  "brightness": {
+    "level": 15,
+    "step": 1,
+    "min": 1,
+    "max": 15
+  },
+  "input": {
+    "device_name": "wheel",
+    "device_index": null,
+    "safe_ffb": false
+  },
+  "controls": {
+    "brightness_modifier": 32,
+    "brightness_up": 45,
+    "brightness_down": 44,
+    "shift_kick_modifier": null,
+    "shift_kick_up": null,
+    "shift_kick_down": null,
+    "radio_button": 22,
+    "media_modifier": 32,
+    "media_hat": null,
+    "media_up": 4,
+    "media_down": 6,
+    "media_left": 7,
+    "media_right": 5,
+    "media_play_pause": 0,
+    "media_volume_repeat": 0.12
+  },
+  "leds": {
+    "rpm_count": 10,
+    "button_count": 10,
+    "rpm": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "buttons": [
+      0,
+      1,
+      2,
+      4,
+      3,
+      6,
+      5,
+      7,
+      8,
+      9
+    ]
+  }
+}

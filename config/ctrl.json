@@ -1,0 +1,130 @@
+{
+  "vjoy": {
+    "device_id": 1
+  },
+  "lmu": {
+    "player_dir": null,
+    "binding_slot": "primary",
+    "device_key": null,
+    "include_pit_menu": "auto"
+  },
+  "output": {
+    "tap_ms": 40,
+    "gap_ms": 70,
+    "max_steps": 80,
+    "resync": "to_min"
+  },
+  "wheel": {
+    "name": "R3"
+  },
+  "layers": {
+    "names": ["base", "wet", "quali"],
+    "initial": "base",
+    "wrap": true
+  },
+  "channels": {
+    "traction_control": {"min": 0, "max": 12},
+    "traction_control_cut": {"min": 0, "max": 12},
+    "traction_control_slip": {"min": 0, "max": 12},
+    "abs": {"min": 0, "max": 12}
+  },
+  "vjoy_buttons": {},
+  "macros": {
+    "wet": {
+      "steps": [
+        {"set": {"channel": "traction_control", "to": 6}},
+        {"set": {"channel": "traction_control_cut", "to": 8}},
+        {"set": {"channel": "traction_control_slip", "to": 11}},
+        {"set": {"channel": "abs", "to": 9}},
+        {"tap": "wipers"},
+        {"layer": "wet"}
+      ]
+    },
+    "dry": {
+      "steps": [
+        {"set": {"channel": "traction_control", "to": 3}},
+        {"set": {"channel": "traction_control_cut", "to": 4}},
+        {"set": {"channel": "traction_control_slip", "to": 5}},
+        {"set": {"channel": "abs", "to": 5}},
+        {"layer": "base"}
+      ]
+    },
+    "quali": {
+      "steps": [
+        {"set": {"channel": "traction_control", "to": 2}},
+        {"set": {"channel": "motor_map", "to": 8}},
+        {"set": {"channel": "regeneration", "to": 0}},
+        {"layer": "quali"}
+      ]
+    }
+  },
+  "controls": [
+    {
+      "id": "layer_knob",
+      "type": "layer_rotary",
+      "source": {"type": "button_pair", "dec": null, "inc": null}
+    },
+    {
+      "id": "layer_switch",
+      "type": "layer_rotary",
+      "source": {"type": "positions", "buttons": []}
+    },
+    {
+      "id": "tc_knob",
+      "type": "absolute",
+      "channel": "traction_control",
+      "source": {"type": "button_pair", "dec": null, "inc": null}
+    },
+    {
+      "id": "tc_axis",
+      "type": "absolute",
+      "channel": "traction_control",
+      "source": {"type": "axis", "axis": null, "zones": 12},
+      "layers": ["base"]
+    },
+    {
+      "id": "bias_encoder",
+      "type": "relative",
+      "channel": "brake_bias",
+      "step": 1,
+      "source": {"type": "button_pair", "dec": null, "inc": null}
+    },
+    {
+      "id": "wet_button",
+      "type": "button",
+      "source": {"type": "button", "button": null},
+      "on_press": {"macro": "wet"},
+      "layers": ["base", "quali"]
+    },
+    {
+      "id": "dry_button",
+      "type": "button",
+      "source": {"type": "button", "button": null},
+      "on_press": {"macro": "dry"},
+      "layers": ["wet"]
+    },
+    {
+      "id": "quali_button",
+      "type": "button",
+      "source": {"type": "key", "vk": null},
+      "on_press": {"macro": "quali"}
+    },
+    {
+      "id": "tc_override",
+      "type": "hold",
+      "action": "tc_override",
+      "source": {"type": "button", "button": null}
+    },
+    {
+      "id": "limiter",
+      "type": "button",
+      "source": {"type": "button", "button": null},
+      "on_press": {"tap": "speed_limiter"}
+    },
+    {
+      "id": "next_layer",
+      "type": "layer_cycle",
+      "source": {"type": "button", "button": null}
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "Alternate Neutral Activation": true,
+  "Auto Reverse": false,
+  "Bypass Filter": false,
+  "Camera": {
+    "Camera Zoom Accel": 0.4000000059604645,
+    "Camera Zoom Decel": 0.25,
+    "Camera Zoom Speed": 0.25,
+    "Freelook Keyboard Pitch Accel": 2.0,
+    "Freelook Keyboard Pitch Decel": 2.0,
+    "Freelook Keyboard Pitch Speed": 1.25,
+    "Freelook Keyboard Roll Accel": 4.0,
+    "Freelook Keyboard Roll Decel": 4.0,
+    "Freelook Keyboard Roll Speed": 1.5,
+    "Freelook Keyboard Yaw Accel": 2.0,
+    "Freelook Keyboard Yaw Decel": 2.0,
+    "Freelook Keyboard Yaw Speed": 1.25,
+    "Freelook Minimum Lod Multiplier": 2.0,
+    "Freelook Mouse Control": false,
+    "Freelook Mouse Pitch Speed": 0.004000000189989805,
+    "Freelook Mouse Yaw Speed": 0.004000000189989805,
+    "Freemove Accel": 25.0,
+    "Freemove Decel": 25.0,
+    "Freemove Down Speed": 10.0,
+    "Freemove Forward Speed": 10.0,
+    "Freemove Right Speed": 10.0,
+    "HMD Fore/Aft Range": 0.15000000596046448,
+    "HMD Left/Right Range": 0.15000000596046448,
+    "HMD Up/Down Range": 0.15000000596046448
+  },
+  "DirectInput Fallback": false,
+  "Force Feedback": {
+    "Steering torque filter": 0,
+    "Steering torque zero-speed mult": 0.30000001192092896
+  },
+  "Range From Vehicle": true,
+  "Resampler Buffer Size": 1,
+  "Steering Wheel Range": 450,
+  "Stop Sequential if Neutral Configured": 1,
+  "Use Custom Gamepad": false,
+  "Use Custom Keyboard": true,
+  "Use Custom Wheel": true
+}

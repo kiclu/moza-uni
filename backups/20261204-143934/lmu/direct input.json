@@ -1,0 +1,513 @@
+{
+  "Alternative Input": {},
+  "Devices": {
+    "OBINS AnnePro2-BEE4B6FB194D340": {
+      "Force Feedback": {
+        "Enabled": true,
+        "Invert Force Feedback": false,
+        "Jolt magnitude": 1.0,
+        "Steering bump stop degrees": 40.0,
+        "Steering effects strength": 10000.0,
+        "Steering torque minimum": 0.0,
+        "Steering torque sensitivity": 1.0,
+        "Use vendor specific Force Feedback": true,
+        "Vibrotactile effects strength": 0.0,
+        "constant steering force": false
+      },
+      "Type": "Wheel",
+      "input axis properties": {
+        "RX+": {
+          "center": 0.5,
+          "max": 1.0,
+          "min": 0.5
+        },
+        "RX-": {
+          "center": 0.5,
+          "max": 0.0,
+          "min": 0.5
+        },
+        "RY+": {
+          "center": 0.5,
+          "max": 1.0,
+          "min": 0.5
+        },
+        "RY-": {
+          "center": 0.5,
+          "max": 0.0,
+          "min": 0.5
+        },
+        "RZ+": {
+          "center": 0.5,
+          "max": 1.0,
+          "min": 0.5
+        },
+        "RZ-": {
+          "center": 0.5,
+          "max": 0.0,
+          "min": 0.5
+        },
+        "S0+": {
+          "center": 0.5,
+          "max": 1.0,
+          "min": 0.5
+        },
+        "S0-": {
+          "center": 0.5,
+          "max": 0.0,
+          "min": 0.5
+        },
+        "S1+": {
+          "center": 0.5,
+          "max": 1.0,
+          "min": 0.5
+        },
+        "S1-": {
+          "center": 0.5,
+          "max": 0.0,
+          "min": 0.5
+        },
+        "X+": {
+          "center": 0.5,
+          "max": 1.0,
+          "min": 0.5
+        },
+        "X-": {
+          "center": 0.5,
+          "max": 0.0,
+          "min": 0.5
+        },
+        "Y+": {
+          "center": 0.5,
+          "max": 1.0,
+          "min": 0.5
+        },
+        "Y-": {
+          "center": 0.5,
+          "max": 0.0,
+          "min": 0.5
+        },
+        "Z+": {
+          "center": 0.5,
+          "max": 1.0,
+          "min": 0.5
+        },
+        "Z-": {
+          "center": 0.5,
+          "max": 0.0,
+          "min": 0.5
+        }
+      },
+      "instance name": "OBINS AnnePro2",
+      "layout": {
+        "axes": 3,
+        "buttons": 32,
+        "povs": 0
+      },
+      "options": {
+        "Brake Bias Axis": false,
+        "Brake Sensitivity": 1.0,
+        "Clutch Sensitivity": 1.0,
+        "Combined Slip Angle Target": 4.5,
+        "Gear Select Button Hold": false,
+        "Hardware 3Digit Display": 0,
+        "Keyboard Brake": 0.5,
+        "Keyboard Clutch": 0.20000000298023224,
+        "Keyboard Throttle": 0.5,
+        "Never Release Device": false,
+        "Sensitivity Type": 1,
+        "Steering Rate": 0.0949999988079071,
+        "Steering Return Rate Scale": 1.4500000476837158,
+        "Steering Sensitivity": 1.0,
+        "Steering Snap": 0.8999999761581421,
+        "Steering Speed Sensitivity": 0.6000000238418579,
+        "Steering Wheel Maximum Rotation": 900.0,
+        "Steering Wheel Maximum Rotation From Driver": true,
+        "Throttle Sensitivity": 1.0,
+        "use leds": false
+      },
+      "product guid": "{A29304D9-0000-0000-0000-504944564944}",
+      "product name": "OBINS AnnePro2"
+    },
+    "R3 Racing Wheel and Pedals-B022A30650794DCC": {
+      "Force Feedback": {
+        "Enabled": true,
+        "Invert Force Feedback": true,
+        "Jolt magnitude": 1.0,
+        "Steering bump stop degrees": 40.0,
+        "Steering effects strength": 9488.8896484375,
+        "Steering torque minimum": 0.0,
+        "Steering torque sensitivity": 1.0,
+        "Use vendor specific Force Feedback": true,
+        "Vibrotactile effects strength": 0.0,
+        "constant steering force": false
+      },
+      "Type": "Wheel",
+      "input axis properties": {
+        "RX+": {
+          "center": 0.5,
+          "max": 1.0,
+          "min": 0.5
+        },
+        "RX-": {
+          "center": 0.5,
+          "max": 0.0,
+          "min": 0.5
+        },
+        "RY+": {
+          "center": 0.5,
+          "max": 1.0,
+          "min": 0.5
+        },
+        "RY-": {
+          "center": 0.5,
+          "max": 0.0,
+          "min": 0.5
+        },
+        "RZ+": {
+          "center": 0.0,
+          "max": 1.0,
+          "min": 0.0
+        },
+        "RZ-": {
+          "center": 0.5,
+          "max": 0.0,
+          "min": 0.5
+        },
+        "S0+": {
+          "center": 0.0,
+          "max": 1.0,
+          "min": 0.0
+        },
+        "S0-": {
+          "center": 0.5,
+          "max": 0.0,
+          "min": 0.5
+        },
+        "S1+": {
+          "center": 0.5,
+          "max": 1.0,
+          "min": 0.5
+        },
+        "S1-": {
+          "center": 0.5,
+          "max": 0.0,
+          "min": 0.5
+        },
+        "X+": {
+          "center": 0.5,
+          "max": 1.0,
+          "min": 0.5
+        },
+        "X-": {
+          "center": 0.5,
+          "max": 0.0,
+          "min": 0.5
+        },
+        "Y+": {
+          "center": 0.0,
+          "max": 1.0,
+          "min": 0.0
+        },
+        "Y-": {
+          "center": 0.5,
+          "max": 0.0,
+          "min": 0.5
+        },
+        "Z+": {
+          "center": 0.0,
+          "max": 1.0,
+          "min": 0.0
+        },
+        "Z-": {
+          "center": 0.5,
+          "max": 0.0,
+          "min": 0.5
+        }
+      },
+      "instance name": "R3 Racing Wheel and Pedals",
+      "layout": {
+        "axes": 8,
+        "buttons": 128,
+        "povs": 1
+      },
+      "options": {
+        "Brake Bias Axis": false,
+        "Brake Sensitivity": 0.6000003814697266,
+        "Clutch Sensitivity": 1.0,
+        "Combined Slip Angle Target": 4.5,
+        "Gear Select Button Hold": false,
+        "Hardware 3Digit Display": 0,
+        "Keyboard Brake": 0.5,
+        "Keyboard Clutch": 0.20000000298023224,
+        "Keyboard Throttle": 0.5,
+        "Never Release Device": false,
+        "Sensitivity Type": 1,
+        "Steering Rate": 0.0949999988079071,
+        "Steering Return Rate Scale": 1.4500000476837158,
+        "Steering Sensitivity": 1.0,
+        "Steering Snap": 0.8999999761581421,
+        "Steering Speed Sensitivity": 0.0,
+        "Steering Wheel Maximum Rotation": 900.0,
+        "Steering Wheel Maximum Rotation From Driver": true,
+        "Throttle Sensitivity": 1.0,
+        "use leds": true
+      },
+      "product guid": "{0005346E-0000-0000-0000-504944564944}",
+      "product name": "R3 Racing Wheel and Pedals"
+    },
+    "vJoy Device-E1789FB904D189B0": {
+      "Force Feedback": {
+        "Enabled": true,
+        "Invert Force Feedback": false,
+        "Jolt magnitude": 1.0,
+        "Steering bump stop degrees": 40.0,
+        "Steering effects strength": 10000.0,
+        "Steering torque minimum": 0.0,
+        "Steering torque sensitivity": 1.0,
+        "Use vendor specific Force Feedback": true,
+        "Vibrotactile effects strength": 0.0,
+        "constant steering force": false
+      },
+      "Type": "Wheel",
+      "input axis properties": {
+        "RX+": {
+          "center": 0.5,
+          "max": 1.0,
+          "min": 0.5
+        },
+        "RX-": {
+          "center": 0.5,
+          "max": -0.0,
+          "min": 0.5
+        },
+        "RY+": {
+          "center": 0.5,
+          "max": 1.0,
+          "min": 0.5
+        },
+        "RY-": {
+          "center": 0.5,
+          "max": -0.0,
+          "min": 0.5
+        },
+        "RZ+": {
+          "center": 0.5,
+          "max": 1.0,
+          "min": 0.5
+        },
+        "RZ-": {
+          "center": 0.5,
+          "max": -0.0,
+          "min": 0.5
+        },
+        "S0+": {
+          "center": 0.5,
+          "max": 1.0,
+          "min": 0.5
+        },
+        "S0-": {
+          "center": 0.5,
+          "max": -0.0,
+          "min": 0.5
+        },
+        "S1+": {
+          "center": 0.5,
+          "max": 1.0,
+          "min": 0.5
+        },
+        "S1-": {
+          "center": 0.5,
+          "max": -0.0,
+          "min": 0.5
+        },
+        "X+": {
+          "center": 0.5,
+          "max": 1.0,
+          "min": 0.5
+        },
+        "X-": {
+          "center": 0.5,
+          "max": -0.0,
+          "min": 0.5
+        },
+        "Y+": {
+          "center": 0.5,
+          "max": 1.0,
+          "min": 0.5
+        },
+        "Y-": {
+          "center": 0.5,
+          "max": -0.0,
+          "min": 0.5
+        },
+        "Z+": {
+          "center": 0.5,
+          "max": 1.0,
+          "min": 0.5
+        },
+        "Z-": {
+          "center": 0.5,
+          "max": -0.0,
+          "min": 0.5
+        }
+      },
+      "instance name": "vJoy Device",
+      "layout": {
+        "axes": 8,
+        "buttons": 32,
+        "povs": 0
+      },
+      "options": {
+        "Brake Bias Axis": false,
+        "Brake Sensitivity": 1.0,
+        "Clutch Sensitivity": 1.0,
+        "Combined Slip Angle Target": 4.5,
+        "Gear Select Button Hold": false,
+        "Hardware 3Digit Display": 0,
+        "Keyboard Brake": 0.5,
+        "Keyboard Clutch": 0.20000000298023224,
+        "Keyboard Throttle": 0.5,
+        "Never Release Device": false,
+        "Sensitivity Type": 1,
+        "Steering Rate": 0.0949999988079071,
+        "Steering Return Rate Scale": 1.4500000476837158,
+        "Steering Sensitivity": 1.0,
+        "Steering Snap": 0.8999999761581421,
+        "Steering Speed Sensitivity": 0.6000000238418579,
+        "Steering Wheel Maximum Rotation": 900.0,
+        "Steering Wheel Maximum Rotation From Driver": true,
+        "Throttle Sensitivity": 1.0,
+        "use leds": false
+      },
+      "product guid": "{BEAD1234-0000-0000-0000-504944564944}",
+      "product name": "vJoy Device"
+    }
+  },
+  "Input": {
+    "Antilock Brake System Down": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 61
+    },
+    "Antilock Brake System Up": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 62
+    },
+    "Bias Forward": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 77
+    },
+    "Bias Rearward": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 76
+    },
+    "Brake": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 10
+    },
+    "Clutch In": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 2
+    },
+    "Decrement Motor Map": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 78
+    },
+    "Decrement Regeneration": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 59
+    },
+    "Driver Overlay Next MFD": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 67
+    },
+    "Headlights": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 52
+    },
+    "Headlights Pulse": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 65
+    },
+    "Ignition": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 64
+    },
+    "Increment Motor Map": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 79
+    },
+    "Increment Regeneration": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 60
+    },
+    "Look Left": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 43
+    },
+    "Look Right": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 41
+    },
+    "Pit Menu Dec": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 39
+    },
+    "Pit Menu Down": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 38
+    },
+    "Pit Menu Inc": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 37
+    },
+    "Pit Menu Up": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 36
+    },
+    "Rear Look": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 42
+    },
+    "Shift Down": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 44
+    },
+    "Shift Up": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 45
+    },
+    "Speed Limiter": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 63
+    },
+    "Starter": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 53
+    },
+    "Steer Left": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 1
+    },
+    "Steer Right": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 0
+    },
+    "Throttle": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 4
+    },
+    "Traction Control Down": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 57
+    },
+    "Traction Control Up": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 58
+    },
+    "Wipers": {
+      "device": "R3 Racing Wheel and Pedals-B022A30650794DCC",
+      "id": 35
+    }
+  },
+  "Type": "Direct Input"
+}
