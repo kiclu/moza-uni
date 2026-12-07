@@ -1,14 +1,20 @@
-"""Apply the wheelbase profile when the live sim / car / class changes.
+"""Shared session identity and wheelbase profile apply.
 
-The hardware module owns the serial port, so it is the one that must write
-profiles on session start. Lights can still paint LEDs from the same session
-context; a disabled lights module must not block this path.
+``SessionBroker`` always publishes ``(sim, car, class)`` on the host bus and
+calls each enabled module's ``on_session`` hook, so every module that keeps
+per-sim / per-class / per-car profiles can load them at session start without
+depending on another module being on.
+
+``SessionProfiles`` writes the matching wheelbase profile on the serial port
+the hardware module owns. Lights may still paint from the same session; a
+disabled lights module must not block this path.
 """
 
 from __future__ import annotations
 
 import logging
 import sys
+import threading
 from types import SimpleNamespace
 
 log = logging.getLogger("mozauni.session")
@@ -99,7 +105,15 @@ class SessionProfiles:
         log.info("profile applied for %s", label)
 
     def _read_state(self):
-        """Prefer the host LMU copy; fall back to ACC when the host is idle."""
+        """Prefer the shared bus session, then host LMU, then ACC."""
+        if self.bus is not None:
+            seen = self.bus.read("session")
+            if isinstance(seen, tuple) and len(seen) >= 3 and seen[0]:
+                return SimpleNamespace(
+                    sim=str(seen[0] or ""),
+                    car_model=str(seen[1] or ""),
+                    car_class=str(seen[2] or ""),
+                )
         if self.telemetry is not None:
             state = self.telemetry.state()
             if state is not None:
@@ -132,6 +146,80 @@ class SessionProfiles:
         except Exception:
             log.debug("ACC session read failed", exc_info=True)
             return None
+
+
+class SessionBroker:
+    """Publish live sim / car / class for every module, independent of hardware.
+
+    Runs next to host telemetry. LMU comes from the host copy; ACC is opened
+    here when LMU is idle. Enabled modules receive ``on_session``; disabled
+    ones are skipped so they cannot block the others.
+    """
+
+    def __init__(self, host, cfg: dict | None = None) -> None:
+        self.host = host
+        self.cfg = cfg or {}
+        self._bridge = HostSimBridge(host.telemetry, self.cfg)
+        self._stop = threading.Event()
+        self._thread: threading.Thread | None = None
+        self._last: tuple[str, str, str] | None = None
+
+    @property
+    def live(self) -> tuple[str, str, str]:
+        return self._last or ("", "", "")
+
+    def start(self) -> None:
+        if self._thread is not None and self._thread.is_alive():
+            return
+        self._stop.clear()
+        self._thread = threading.Thread(
+            target=self._run, name="moza-session", daemon=True,
+        )
+        self._thread.start()
+
+    def stop(self, timeout: float = 2.0) -> None:
+        self._stop.set()
+        thread = self._thread
+        if thread is not None and thread.is_alive() and thread is not threading.current_thread():
+            thread.join(timeout=timeout)
+        self._bridge.close()
+
+    def _run(self) -> None:
+        log.info("session broker started")
+        try:
+            while not self._stop.is_set():
+                self._tick()
+                self._stop.wait(0.1)
+        finally:
+            log.info("session broker stopped")
+
+    def _tick(self) -> None:
+        state = self._bridge.read()
+        if state is None:
+            pair = ("", "", "")
+        else:
+            pair = (
+                str(getattr(state, "sim", "") or ""),
+                str(getattr(state, "car_model", "") or ""),
+                str(getattr(state, "car_class", "") or ""),
+            )
+        if pair == self._last:
+            return
+        self._last = pair
+        try:
+            self.host.bus.publish("session", pair)
+        except Exception:
+            log.debug("session bus publish failed", exc_info=True)
+        modules = list(getattr(self.host, "_modules", {}).values())
+        for module in modules:
+            try:
+                if not module.enabled():
+                    continue
+                module.on_session(*pair)
+            except Exception:
+                log.exception(
+                    "on_session failed for %s", getattr(module, "name", module),
+                )
 
 
 class HostSimBridge:

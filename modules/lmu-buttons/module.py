@@ -21,6 +21,18 @@ class Buttons(Module):
     name = "ctrl"
     label = "LMU buttons"
 
+    def __init__(self, host=None) -> None:
+        super().__init__(host)
+        # ``(car, class)`` from the host session broker; None when no sim is live.
+        self._live_session: tuple[str, str] | None = None
+
+    def on_session(self, sim: str, car: str, car_class: str) -> None:
+        """Apply the matching class/car button map as soon as the session changes."""
+        if sim:
+            self._live_session = (str(car or ""), str(car_class or ""))
+        else:
+            self._live_session = None
+
     def _signal_stop(self) -> None:
         return None
 
@@ -64,12 +76,9 @@ class Buttons(Module):
         log.info("rotary modes %s", modes)
 
     def _session(self) -> tuple[str, str] | None:
-        """``(car, class)`` while a sim has a car. ``None`` means the reading is unknown.
-
-        Prefers the host bus session (LMU from telemetry, ACC from the
-        wheelbase follower) so every enabled module sees the same car/class
-        at session start.
-        """
+        """``(car, class)`` while a sim has a car. ``None`` means the reading is unknown."""
+        if self._live_session is not None:
+            return self._live_session
         if self.host is None:
             return None
         seen = self.bus.read("session")

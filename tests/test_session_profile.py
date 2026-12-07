@@ -134,6 +134,72 @@ class CtrlSessionBusTest(unittest.TestCase):
         host.bus.publish("session", ("", "", ""))
         self.assertIsNone(buttons._session())
 
+    def test_ctrl_on_session_loads_immediately(self) -> None:
+        from mozauni.paths import modules_dir
+        from mozauni.loader import load_entry
+
+        host = Host()
+        buttons = load_entry(modules_dir() / "lmu-buttons" / "module.py", host)
+        buttons.on_session("lmu", "oreca 07", "lmp2")
+        self.assertEqual(buttons._session(), ("oreca 07", "lmp2"))
+        buttons.on_session("", "", "")
+        self.assertIsNone(buttons._session())
+
+
+class SessionBrokerTest(unittest.TestCase):
+    def test_broker_notifies_enabled_modules_only(self) -> None:
+        from mozauni.loader import Module
+        from mozauni.session_profile import SessionBroker
+
+        host = Host()
+        seen: list[tuple[str, str, str]] = []
+
+        class Tracking(Module):
+            name = "track"
+            label = "Track"
+
+            def enabled(self) -> bool:
+                return True
+
+            def on_session(self, sim: str, car: str, car_class: str) -> None:
+                seen.append((sim, car, car_class))
+
+            def _run(self) -> None:
+                return None
+
+            def _signal_stop(self) -> None:
+                return None
+
+        class Disabled(Module):
+            name = "off"
+            label = "Off"
+
+            def enabled(self) -> bool:
+                return False
+
+            def on_session(self, sim: str, car: str, car_class: str) -> None:
+                raise AssertionError("disabled module must not receive on_session")
+
+            def _run(self) -> None:
+                return None
+
+            def _signal_stop(self) -> None:
+                return None
+
+        host.add(Tracking(host))
+        host.add(Disabled(host))
+        broker = SessionBroker(host, {"sims": ["lmu"]})
+        host.telemetry._store(
+            SimpleNamespace(sim="lmu", car_model="oreca 07", car_class="lmp2"),
+            b"",
+            Common(connected=True, sim="lmu", car="oreca 07", car_class="lmp2"),
+        )
+        broker._tick()
+        self.assertEqual(seen, [("lmu", "oreca 07", "lmp2")])
+        broker._tick()
+        self.assertEqual(seen, [("lmu", "oreca 07", "lmp2")])
+        broker._bridge.close()
+
 
 class ButtonLedMapTest(unittest.TestCase):
     def test_ks_button_leds_swap_4_5_and_6_7(self) -> None:

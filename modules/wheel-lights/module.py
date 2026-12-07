@@ -36,6 +36,12 @@ class Lights(Module):
         super().__init__(host)
         self._main = None
 
+    def on_session(self, sim: str, car: str, car_class: str) -> None:
+        """When lights owns the port (hardware off), FrameDriver still applies
+        profiles from its sim read. This hook is a no-op so a disabled lights
+        module never blocks hardware or ctrl session apply.
+        """
+
     def _signal_stop(self) -> None:
         main = self._main
         if main is not None:

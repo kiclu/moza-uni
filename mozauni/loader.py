@@ -91,6 +91,13 @@ class Module:
         """Build this module's settings into a Uni page. Empty string means done."""
         return ""
 
+    def on_session(self, sim: str, car: str, car_class: str) -> None:
+        """Load this module's sim / class / car profile when the session changes.
+
+        Default is a no-op. Modules that keep per-session profiles override
+        this. The host session broker skips disabled modules.
+        """
+
     def enabled(self) -> bool:
         return hostconfig.module_enabled(self.name)
 
