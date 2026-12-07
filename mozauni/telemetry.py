@@ -66,13 +66,15 @@ def common_from(state) -> Common:
 class Telemetry:
     """One copy of the game, updated on a host thread."""
 
-    def __init__(self) -> None:
+    def __init__(self, on_common=None) -> None:
         self._lock = threading.Lock()
         self._common = Common()
         self._state = None
         self._block = b""
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
+        self._on_common = on_common
+        self._published: tuple[str, str, str] | None = None
 
     def start(self) -> None:
         global _active
@@ -109,6 +111,15 @@ class Telemetry:
             if not keep_block:
                 self._block = block
             self._common = common
+        identity = (common.sim, common.car, common.car_class) if common.connected else ("", "", "")
+        if identity != self._published:
+            self._published = identity
+            callback = self._on_common
+            if callback is not None:
+                try:
+                    callback(common)
+                except Exception:
+                    log.debug("session publish failed", exc_info=True)
 
     def _run(self) -> None:
         from mozauni.paths import ensure_import_paths

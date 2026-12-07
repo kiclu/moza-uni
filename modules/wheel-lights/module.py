@@ -1,4 +1,8 @@
-"""Wheel lights. Standalone entry: ``py -3 modules/wheel-lights``."""
+"""Wheel lights. Standalone entry: ``py -3 modules/wheel-lights``.
+
+Inside Uni the wheelbase module owns the serial port. This module paints
+the LEDs through a hook on that connection. On its own it opens the port.
+"""
 
 from __future__ import annotations
 
@@ -7,6 +11,7 @@ import importlib.util
 import logging
 import sys
 import threading
+import time
 import traceback
 
 from mozauni import hostconfig
@@ -60,11 +65,66 @@ class Lights(Module):
         cfg["run_media"] = False
         log.info("lights module starting")
         try:
-            main.run(cfg, None, None, str(hostconfig.lights_path()))
+            if self._shared_port():
+                self._run_attached(main, cfg)
+            else:
+                main.run(cfg, None, None, str(hostconfig.lights_path()))
         except KeyboardInterrupt:
             log.info("lights module stopped")
         else:
             log.info("lights module stopped")
+
+    def _shared_port(self) -> bool:
+        try:
+            return hostconfig.module_enabled("hardware")
+        except (KeyError, TypeError):
+            return False
+
+    def _run_attached(self, main, cfg: dict) -> None:
+        """Paint LEDs on the wheelbase module's port.
+
+        The hardware module writes session profiles. This path only follows the
+        host session copy for LED logic, so a missed HostLMU wiring cannot
+        leave the wheel on the idle animation during a live race.
+        """
+        link = None
+        deadline = time.monotonic() + 30.0
+        while not self._stopping() and time.monotonic() < deadline:
+            link = self.bus.read("wheel")
+            if link is not None:
+                break
+            time.sleep(0.05)
+        if link is None or self._stopping():
+            log.error("wheelbase connection was not ready; lights stayed off")
+            return
+        # Hardware already applies profiles; do not write them a second time.
+        session = dict(cfg.get("session") or {})
+        session["apply_profile"] = False
+        cfg = dict(cfg)
+        cfg["session"] = session
+        driver = main.FrameDriver(cfg, str(hostconfig.lights_path()))
+        if self.host is not None:
+            from mozauni.session_profile import HostSimBridge
+            driver.sim.close()
+            driver.sim = HostSimBridge(self.host.telemetry, cfg)
+        driver.open()
+
+        def hook(wheel, now: float) -> None:
+            driver.step(wheel, now)
+
+        link.add_hook(hook)
+        try:
+            while not self._stopping():
+                time.sleep(0.1)
+        finally:
+            link.remove_hook(hook)
+            wheel = link.wheel
+            if wheel is not None:
+                try:
+                    wheel.clear()
+                except Exception:
+                    log.debug("could not clear the wheel lights", exc_info=True)
+            driver.close()
 
 
 def _load_lights_main():

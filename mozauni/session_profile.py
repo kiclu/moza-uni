@@ -1,0 +1,215 @@
+"""Apply the wheelbase profile when the live sim / car / class changes.
+
+The hardware module owns the serial port, so it is the one that must write
+profiles on session start. Lights can still paint LEDs from the same session
+context; a disabled lights module must not block this path.
+"""
+
+from __future__ import annotations
+
+import logging
+import sys
+from types import SimpleNamespace
+
+log = logging.getLogger("mozauni.session")
+
+
+class SessionProfiles:
+    """Watch session identity and write the matching profile to the wheelbase."""
+
+    def __init__(
+        self,
+        cfg: dict,
+        *,
+        telemetry=None,
+        profile_path: str | None = None,
+        bus=None,
+    ) -> None:
+        self.cfg = cfg
+        self.telemetry = telemetry
+        self.profile_path = profile_path or cfg.get("profile_path")
+        self.bus = bus
+        self._acc = None
+        self._applied_pair: tuple[str, str, str] | None = None
+        self._applied_key: tuple[str, str, str] | None = None
+        self._live = ("", "", "")
+
+    @property
+    def live(self) -> tuple[str, str, str]:
+        return self._live
+
+    def close(self) -> None:
+        acc = self._acc
+        self._acc = None
+        if acc is not None:
+            try:
+                acc.close()
+            except Exception:
+                log.debug("ACC session source close failed", exc_info=True)
+
+    def tick(self, wheel) -> None:
+        """Send the car / class / sim profile when the live session changes."""
+        sc = self.cfg.get("session") or {}
+        if not sc.get("enabled", True) or not sc.get("apply_profile", True):
+            return
+        state = self._read_state()
+        if state is None:
+            return
+        sim = str(getattr(state, "sim", "") or "")
+        car = str(getattr(state, "car_model", "") or "")
+        car_class = str(getattr(state, "car_class", "") or "")
+        if not sim:
+            return
+        pair = (sim, car, car_class)
+        self._live = pair
+        if self.bus is not None:
+            self.bus.publish("session", pair)
+        if pair == self._applied_pair and self._applied_key is not None:
+            return
+        from moza.profiles import active_key, entry_label, load_library, select_profile
+        from moza.session import apply_profile, send_rotary_modes
+
+        try:
+            library = load_library(self.profile_path or None)
+        except (OSError, ValueError) as exc:
+            log.warning("profile was not applied: %s", exc)
+            self._applied_pair = pair
+            return
+        key = active_key(library, sim, car, car_class)
+        self._applied_pair = pair
+        if not key[0] or key == self._applied_key:
+            return
+        profile = select_profile(library, sim, car, car_class)
+        if not profile:
+            return
+        try:
+            apply_profile(wheel, profile)
+        except Exception as exc:
+            log.warning("profile was not applied: %s", exc)
+            return
+        hold = _rotary_hold()
+        if hold:
+            try:
+                send_rotary_modes(wheel, hold)
+                log.info("rotary modes %s", hold)
+            except Exception as exc:
+                log.warning("rotary modes were not applied: %s", exc)
+        self._applied_key = key
+        label = sim if key[1] == "sim" else f"{sim} / {entry_label(key[1], key[2])}"
+        log.info("profile applied for %s", label)
+
+    def _read_state(self):
+        """Prefer the host LMU copy; fall back to ACC when the host is idle."""
+        if self.telemetry is not None:
+            state = self.telemetry.state()
+            if state is not None:
+                return state
+            common = self.telemetry.common()
+            if common.connected and common.sim:
+                return SimpleNamespace(
+                    sim=common.sim,
+                    car_model=common.car,
+                    car_class=common.car_class,
+                )
+        return self._read_acc()
+
+    def _read_acc(self):
+        names = [str(name).lower() for name in (self.cfg.get("sims") or ())]
+        if "acc" not in names:
+            return None
+        if self._acc is None:
+            try:
+                from sims.acc import ACCSource
+            except Exception:
+                log.debug("ACC session source unavailable", exc_info=True)
+                return None
+            src = ACCSource()
+            if not src.available:
+                return None
+            self._acc = src
+        try:
+            return self._acc.read()
+        except Exception:
+            log.debug("ACC session read failed", exc_info=True)
+            return None
+
+
+class HostSimBridge:
+    """SimManager stand-in so attached lights read the host session copy.
+
+    LMU comes from the host telemetry thread. ACC is opened here only when the
+    host has no car, so a disabled lights module is not required for profiles.
+    """
+
+    def __init__(self, telemetry, cfg: dict | None = None) -> None:
+        self.telemetry = telemetry
+        self.cfg = cfg or {}
+        self._acc = None
+        self.active = None
+        self.sources = [_Source("lmu", "Le Mans Ultimate")]
+        names = [str(name).lower() for name in (self.cfg.get("sims") or ("lmu", "acc"))]
+        if "acc" in names:
+            try:
+                from sims.acc import ACCSource
+            except Exception:
+                log.debug("ACC bridge unavailable", exc_info=True)
+            else:
+                src = ACCSource()
+                if src.available:
+                    self._acc = src
+                    self.sources.append(src)
+
+    @property
+    def available(self) -> bool:
+        return True
+
+    def read(self):
+        state = self.telemetry.state() if self.telemetry is not None else None
+        if state is not None:
+            self.active = self.sources[0]
+            return state
+        if self.telemetry is not None:
+            common = self.telemetry.common()
+            if common.connected and common.sim:
+                self.active = self.sources[0]
+                return SimpleNamespace(
+                    sim=common.sim,
+                    car_model=common.car,
+                    car_class=common.car_class,
+                    max_rpm=common.max_rpm,
+                    rpm=common.rpm,
+                    gear=common.gear,
+                    speed_kmh=common.speed_kmh,
+                    ignition_on=common.ignition_on,
+                )
+        if self._acc is not None:
+            state = self._acc.read()
+            if state is not None:
+                self.active = self._acc
+                return state
+        self.active = None
+        return None
+
+    def close(self) -> None:
+        if self._acc is not None:
+            try:
+                self._acc.close()
+            except Exception:
+                log.debug("ACC bridge close failed", exc_info=True)
+            self._acc = None
+        self.active = None
+
+
+class _Source:
+    def __init__(self, name: str, label: str) -> None:
+        self.name = name
+        self.label = label
+        self.available = True
+
+
+def _rotary_hold():
+    lights = sys.modules.get("moza_lights_main")
+    if lights is None:
+        return None
+    hold = getattr(lights, "_rotary_hold", None)
+    return list(hold) if hold else None

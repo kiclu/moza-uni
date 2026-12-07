@@ -1,6 +1,7 @@
 {
   "show_on_start": true,
   "modules": {
+    "hardware": {"enabled": true},
     "lights": {"enabled": true},
     "ctrl": {"enabled": true},
     "tinypedal": {"enabled": false},

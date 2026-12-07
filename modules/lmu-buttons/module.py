@@ -64,9 +64,17 @@ class Buttons(Module):
         log.info("rotary modes %s", modes)
 
     def _session(self) -> tuple[str, str] | None:
-        """``(car, class)`` while LMU has a car. ``None`` means the reading is unknown."""
+        """``(car, class)`` while a sim has a car. ``None`` means the reading is unknown.
+
+        Prefers the host bus session (LMU from telemetry, ACC from the
+        wheelbase follower) so every enabled module sees the same car/class
+        at session start.
+        """
         if self.host is None:
             return None
+        seen = self.bus.read("session")
+        if isinstance(seen, tuple) and len(seen) >= 3 and seen[0]:
+            return (str(seen[1] or ""), str(seen[2] or ""))
         common = self.host.telemetry.common()
         if not common.connected:
             return None
