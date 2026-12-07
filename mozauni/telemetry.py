@@ -81,6 +81,13 @@ class Telemetry:
         _active = self
         if self._thread is not None and self._thread.is_alive():
             return
+        # Import on this thread before the worker and the lights module both
+        # import ``sims``. Doing it from two threads deadlocks on ``sims.acc``
+        # and the copy never starts, so lights and the overlay stay idle.
+        from mozauni.paths import ensure_import_paths
+        ensure_import_paths()
+        import sims.acc  # noqa: F401
+        import sims.lmu  # noqa: F401
         self._stop.clear()
         self._thread = threading.Thread(target=self._run, name="moza-telemetry", daemon=True)
         self._thread.start()
