@@ -114,8 +114,16 @@ class Lights(Module):
             driver.sim.close()
             driver.sim = HostSimBridge(self.host.telemetry, cfg)
         driver.open()
+        # Hardware opens the wheel without the lights LED map. Standalone
+        # lights used to apply that in _connect; without it the KS button
+        # order stays identity and buttons 4/5 and 6/7 light each other.
+        mapped: list = []
 
         def hook(wheel, now: float) -> None:
+            if not mapped or mapped[0] is not wheel:
+                main._apply_wheel_config(wheel, cfg)
+                mapped.clear()
+                mapped.append(wheel)
             driver.step(wheel, now)
 
         link.add_hook(hook)
