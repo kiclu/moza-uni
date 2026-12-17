@@ -6,6 +6,7 @@ import json
 import unittest
 from pathlib import Path
 
+from mozauni.paths import seed_tinypedal_data, tinypedal_source_root
 from mozauni.tinypedal_bridge import (
     missing_reason, module_names, read_view, save_view, widget_label, widget_names,
 )
@@ -72,6 +73,40 @@ class PresetTest(unittest.TestCase):
         view = read_view(root, Path(self._dir("app")))
         self.assertTrue(view["found"])
         self.assertTrue(view["widgets"]["fuel"])
+
+    def test_the_overlay_code_lives_in_this_repo(self) -> None:
+        root = tinypedal_source_root()
+        self.assertEqual(root.name, "TinyPedal")
+        self.assertEqual(root.parent.name, "vendor")
+        self.assertTrue((root / "tinypedal" / "widget" / "laps_and_position.py").is_file())
+        self.assertTrue((root / "thirdparty" / "pyLMUSharedMemory" / "lmu_data.py").is_file())
+
+    def test_a_desktop_layout_is_copied_once(self) -> None:
+        legacy = Path(self._dir("legacy"))
+        settings = legacy / "settings"
+        settings.mkdir(parents=True)
+        (settings / "default.json").write_text('{"fuel": {"enable": true}}', encoding="utf-8")
+        (legacy / "deltabest").mkdir()
+        (legacy / "deltabest" / "spa.csv").write_text("lap", encoding="utf-8")
+        appdata = Path(self._dir("appdata"))
+        (appdata / "config.json").write_text('{"application": {}}', encoding="utf-8")
+        (appdata / "shortcuts.json").write_text("{}", encoding="utf-8")
+        dest = Path(self._dir("dest"))
+
+        seed_tinypedal_data(dest, legacy, appdata)
+        self.assertEqual(
+            json.loads((dest / "settings" / "default.json").read_text(encoding="utf-8")),
+            {"fuel": {"enable": True}},
+        )
+        self.assertEqual((dest / "deltabest" / "spa.csv").read_text(encoding="utf-8"), "lap")
+        self.assertTrue((dest / "config.json").is_file())
+
+        (dest / "settings" / "default.json").write_text('{"fuel": {"enable": false}}', encoding="utf-8")
+        (settings / "default.json").write_text('{"fuel": {"enable": true}}', encoding="utf-8")
+        seed_tinypedal_data(dest, legacy, appdata)
+        self.assertFalse(
+            json.loads((dest / "settings" / "default.json").read_text(encoding="utf-8"))["fuel"]["enable"]
+        )
 
     def _dir(self, name: str) -> str:
         import tempfile
