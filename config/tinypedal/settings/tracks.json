@@ -1,0 +1,110 @@
+{
+    "Autodromo Nazionale Monza": {
+        "pit_entry": 0.0,
+        "pit_exit": 329.830322265625,
+        "pit_speed": 16.526841709348947,
+        "speed_trap": 0.0,
+        "sunrise": "06:00",
+        "sunset": "20:00",
+        "orientation": 0.0
+    },
+    "Bahrain Paddock Circuit": {
+        "pit_entry": 0.0,
+        "pit_exit": 383.5743,
+        "pit_speed": 16.6356,
+        "speed_trap": 0.0,
+        "sunrise": "06:00",
+        "sunset": "20:00",
+        "orientation": 0.0
+    },
+    "Sebring School Circuit": {
+        "pit_entry": 1439.1711,
+        "pit_exit": 2003.9951,
+        "pit_speed": 16.6063,
+        "speed_trap": 0.0,
+        "sunrise": "06:00",
+        "sunset": "20:00",
+        "orientation": 0.0
+    },
+    "Circuit de Spa-Francorchamps": {
+        "pit_entry": 6794.70751953125,
+        "pit_exit": 214.62799072265625,
+        "pit_speed": 16.582676931647924,
+        "speed_trap": 0.0,
+        "sunrise": "06:00",
+        "sunset": "20:00",
+        "orientation": 0.0
+    },
+    "Circuit de Spa-Francorchamps Endurance": {
+        "pit_entry": 6793.4272,
+        "pit_exit": 832.2026,
+        "pit_speed": 16.6607,
+        "speed_trap": 0.0,
+        "sunrise": "06:00",
+        "sunset": "20:00",
+        "orientation": 0.0
+    },
+    "Sebring International Raceway": {
+        "pit_entry": 0.0,
+        "pit_exit": 4756.8599,
+        "pit_speed": 16.6049,
+        "speed_trap": 0.0,
+        "sunrise": "06:00",
+        "sunset": "20:00",
+        "orientation": 0.0
+    },
+    "Circuit de la Sarthe": {
+        "pit_entry": 13483.4355,
+        "pit_exit": 390.26177978515625,
+        "pit_speed": 16.632742449271927,
+        "speed_trap": 0.0,
+        "sunrise": "06:00",
+        "sunset": "20:00",
+        "orientation": 0.0
+    },
+    "Autodromo Enzo e Dino Ferrari": {
+        "pit_entry": 0.0,
+        "pit_exit": 222.38653564453125,
+        "pit_speed": 3.1980088651094905,
+        "speed_trap": 0.0,
+        "sunrise": "06:00",
+        "sunset": "20:00",
+        "orientation": 0.0
+    },
+    "Fuji Speedway": {
+        "pit_entry": 0.0,
+        "pit_exit": 455.1691,
+        "pit_speed": 16.593,
+        "speed_trap": 0.0,
+        "sunrise": "06:00",
+        "sunset": "20:00",
+        "orientation": 0.0
+    },
+    "Bahrain International Circuit": {
+        "pit_entry": 0.0,
+        "pit_exit": 382.1318054199219,
+        "pit_speed": 16.5985369576539,
+        "speed_trap": 0.0,
+        "orientation": 0.0,
+        "sunrise": "06:00",
+        "sunset": "20:00"
+    },
+    "Aut\u00f3dromo Jos\u00e9 Carlos Pace": {
+        "pit_entry": 4207.193359375,
+        "pit_exit": 333.0152282714844,
+        "pit_speed": 16.568236376388217,
+        "speed_trap": 0.0,
+        "orientation": 0.0,
+        "sunrise": "06:00",
+        "sunset": "20:00"
+    },
+    "Lusail International Circuit": {
+        "pit_entry": 0.0,
+        "pit_exit": 410.14837646484375,
+        "pit_speed": 16.597031150902286,
+        "speed_trap": 0.0,
+        "orientation": 0.0,
+        "sunrise": "06:00",
+        "sunset": "20:00"
+    }
+}
