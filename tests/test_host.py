@@ -118,7 +118,9 @@ class HomeTest(unittest.TestCase):
             module = load_entry(entry, host)
             host.add(module)
             loaded.append(module.name)
-        self.assertEqual(loaded, ["crewchief", "ctrl", "media", "tinypedal", "lights"])
+        self.assertEqual(
+            loaded, ["crewchief", "hardware", "ctrl", "media", "tinypedal", "lights"],
+        )
         buttons = host.get("ctrl")
         from mozauni.telemetry import Common
         host.telemetry._store(None, b"", Common(

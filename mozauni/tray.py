@@ -88,6 +88,10 @@ class TrayIcon:
             pystray.MenuItem(lambda _item: self._overview(), None, enabled=False),
             pystray.Menu.SEPARATOR,
             pystray.MenuItem(
+                "Wheelbase", lambda: self._toggle("hardware"),
+                checked=lambda _item: sup.hardware.enabled(),
+            ),
+            pystray.MenuItem(
                 "Wheel lights", lambda: self._toggle("lights"),
                 checked=lambda _item: sup.lights.enabled(),
             ),

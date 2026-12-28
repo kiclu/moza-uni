@@ -56,8 +56,15 @@ class Host:
 
     def __init__(self) -> None:
         self.bus = Bus()
-        self.telemetry = Telemetry()
+        self.telemetry = Telemetry(on_common=self._publish_session)
         self._modules: dict[str, Module] = {}
+
+    def _publish_session(self, common) -> None:
+        """Tell modules the live sim / car / class as soon as telemetry sees it."""
+        if common.connected and common.sim:
+            self.bus.publish("session", (common.sim, common.car, common.car_class))
+        else:
+            self.bus.publish("session", ("", "", ""))
 
     def add(self, module: "Module") -> None:
         self._modules[module.name] = module
@@ -83,6 +90,13 @@ class Module:
     def mount_settings(self, parent) -> str:
         """Build this module's settings into a Uni page. Empty string means done."""
         return ""
+
+    def on_session(self, sim: str, car: str, car_class: str) -> None:
+        """Load this module's sim / class / car profile when the session changes.
+
+        Default is a no-op. Modules that keep per-session profiles override
+        this. The host session broker skips disabled modules.
+        """
 
     def enabled(self) -> bool:
         return hostconfig.module_enabled(self.name)

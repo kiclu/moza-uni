@@ -210,6 +210,7 @@ class SettingsApp:
         self._busy = False
         self._closing = False
         self._loading = False
+        self._overlay_topmost = None
         self._rows: list[_Row] = []
         self._macro_sets: list[tuple[str, int, tk.StringVar]] = []
         self._channel_vars: dict[str, tuple[tk.StringVar, tk.StringVar]] = {}
@@ -252,6 +253,7 @@ class SettingsApp:
         self._media_data: dict | None = None
         self._ctrl_data: dict | None = None
         self._build_home()
+        self._nav_button("hardware", "Wheelbase")
         self._nav_button("lights", "Wheel lights")
         self._nav_button("media", "Media")
         self._nav_button("lmu", "LMU buttons")
@@ -271,6 +273,7 @@ class SettingsApp:
         if self.root.state() == "withdrawn":
             self.reload_from_disk()
         self.root.deiconify()
+        self._sync_overlay_priority()
         self.root.lift()
         _dark_chrome(self.root)
         try:
@@ -283,6 +286,16 @@ class SettingsApp:
             self.request_quit()
             return
         self.root.withdraw()
+        self._sync_overlay_priority()
+
+    def _sync_overlay_priority(self) -> None:
+        topmost = (
+            self.root.state() != "withdrawn"
+            and self.supervisor.tinypedal.enabled()
+        )
+        if topmost != self._overlay_topmost:
+            self.root.attributes("-topmost", topmost)
+            self._overlay_topmost = topmost
 
     def request_quit(self) -> None:
         if self._closing:
@@ -361,7 +374,7 @@ class SettingsApp:
         self._nav_host.pack(fill="both", expand=True)
         self._side_lines: dict[str, tuple[ctk.CTkFrame, ctk.CTkLabel]] = {}
         for key, title in (
-            ("lights", "Wheel lights"), ("media", "Media"),
+            ("hardware", "Wheelbase"), ("lights", "Wheel lights"), ("media", "Media"),
             ("ctrl", "LMU buttons"), ("tinypedal", "Overlays"),
             ("crewchief", "Spotter"),
         ):
@@ -412,7 +425,9 @@ class SettingsApp:
     def _ensure_page(self, name: str) -> None:
         if name in self._pages:
             return
-        if name == "lights":
+        if name == "hardware":
+            self._build_hardware()
+        elif name == "lights":
             self._build_lights()
             if self._lights_data is not None:
                 self.lights_form.load(self._lights_data)
@@ -590,26 +605,30 @@ class SettingsApp:
         grid.columnconfigure(1, weight=1)
 
         cards = (
+            ("hardware", "Wheelbase",
+             "Holds the serial port to the base. Lights, temperatures, and anything "
+             "else that talks to the wheel use this. MOZA Pit House has to be closed.",
+             0, 0, 2, (0, 0)),
             ("lights", "Wheel lights",
-             "RPM and button lights from the sim. MOZA Pit House has to be closed, "
-             "because only one program can talk to the wheel's light port.",
-             0, 0, 1, (0, 8)),
+             "RPM and button lights from the sim. These use the wheelbase connection, "
+             "so temperatures keep updating when the lights are off.",
+             1, 0, 1, (0, 8)),
             ("ctrl", "LMU buttons",
              "Wheel buttons that change the car in Le Mans Ultimate, through vJoy. "
              "Force feedback stays with the game. Nothing else can be feeding that vJoy device.",
-             0, 1, 1, (8, 0)),
+             1, 1, 1, (8, 0)),
             ("media", "Media",
              "Volume, the next track, and play/pause from the left stick. "
              "This does not use the wheel's light port, so it keeps working when the lights are off.",
-             1, 0, 2, (0, 0)),
+             2, 0, 2, (0, 0)),
             ("tinypedal", "Overlays",
              "Lap timing, fuel, and the other overlays, drawn by Uni on top of the sim. "
              "Choose them on the Overlays page.",
-             2, 0, 2, (0, 0)),
+             3, 0, 2, (0, 0)),
             ("crewchief", "Spotter",
              "CrewChief's calls, spoken with the voices already on this PC. "
              "Uni does the talking. CrewChief itself does not run.",
-             3, 0, 2, (0, 0)),
+             4, 0, 2, (0, 0)),
         )
         for name, title, blurb, row_n, column, span, padx in cards:
             outer, inner = self._card_grid(grid)
@@ -656,6 +675,23 @@ class SettingsApp:
         if self._loading:
             return
         hostconfig.set_show_on_start(bool(self._show_var.get()))
+
+    def _build_hardware(self) -> None:
+        page = self._page("hardware")
+        self._header(
+            page, "Wheelbase",
+            "The serial connection to the base. Other jobs hook into this instead of "
+            "opening the port themselves.",
+        )
+        body = self._scroll(page)
+        card = self._card(body)
+        self._switch_row(
+            card, "Wheelbase",
+            "On while you want temperatures, lights, or anything else that talks to the base. "
+            "Pit House has to be closed.",
+            self._enable_vars["hardware"],
+            command=lambda: self._on_enable("hardware"),
+        )
 
     def _build_tinypedal(self) -> None:
         from mozauni.tinypedal_bridge import APIS, module_label, module_names, read_view, widget_label, widget_names
@@ -2321,6 +2357,7 @@ class SettingsApp:
         _open_path(str(config_dir()))
 
     def _tick(self) -> None:
+        self._sync_overlay_priority()
         host = self._host_snapshot()
         for name, var in self._enable_vars.items():
             enabled = bool(host["modules"][name]["enabled"])
