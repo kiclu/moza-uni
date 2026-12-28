@@ -1,0 +1,375 @@
+{
+    "overlay_visibility": {
+        "bind": ""
+    },
+    "overlay_lock": {
+        "bind": ""
+    },
+    "overlay_auto_hide": {
+        "bind": ""
+    },
+    "overlay_combined_mode": {
+        "bind": ""
+    },
+    "vr_compatibility": {
+        "bind": ""
+    },
+    "restart_api": {
+        "bind": ""
+    },
+    "select_next_api": {
+        "bind": ""
+    },
+    "select_previous_api": {
+        "bind": ""
+    },
+    "reload_preset": {
+        "bind": ""
+    },
+    "load_next_preset": {
+        "bind": ""
+    },
+    "load_previous_preset": {
+        "bind": ""
+    },
+    "spectate_mode": {
+        "bind": ""
+    },
+    "spectate_next_driver": {
+        "bind": ""
+    },
+    "spectate_previous_driver": {
+        "bind": ""
+    },
+    "pace_notes_playback": {
+        "bind": ""
+    },
+    "cycle_deltabest_source": {
+        "bind": ""
+    },
+    "cycle_checkpoint_reference_lap": {
+        "bind": ""
+    },
+    "restart_application": {
+        "bind": ""
+    },
+    "quit_application": {
+        "bind": ""
+    },
+    "preset_1": {
+        "bind": "",
+        "preset": ""
+    },
+    "preset_2": {
+        "bind": "",
+        "preset": ""
+    },
+    "preset_3": {
+        "bind": "",
+        "preset": ""
+    },
+    "preset_4": {
+        "bind": "",
+        "preset": ""
+    },
+    "preset_5": {
+        "bind": "",
+        "preset": ""
+    },
+    "preset_6": {
+        "bind": "",
+        "preset": ""
+    },
+    "preset_7": {
+        "bind": "",
+        "preset": ""
+    },
+    "preset_8": {
+        "bind": "",
+        "preset": ""
+    },
+    "preset_9": {
+        "bind": "",
+        "preset": ""
+    },
+    "preset_10": {
+        "bind": "",
+        "preset": ""
+    },
+    "widget_acceleration": {
+        "bind": ""
+    },
+    "widget_battery": {
+        "bind": ""
+    },
+    "widget_brake_bias": {
+        "bind": ""
+    },
+    "widget_brake_performance": {
+        "bind": ""
+    },
+    "widget_brake_pressure": {
+        "bind": ""
+    },
+    "widget_brake_temperature": {
+        "bind": ""
+    },
+    "widget_brake_wear": {
+        "bind": ""
+    },
+    "widget_checkpoint": {
+        "bind": ""
+    },
+    "widget_class_fields": {
+        "bind": ""
+    },
+    "widget_cruise": {
+        "bind": ""
+    },
+    "widget_damage": {
+        "bind": ""
+    },
+    "widget_damage_stats": {
+        "bind": ""
+    },
+    "widget_deltabest": {
+        "bind": ""
+    },
+    "widget_deltabest_extended": {
+        "bind": ""
+    },
+    "widget_differential": {
+        "bind": ""
+    },
+    "widget_drs": {
+        "bind": ""
+    },
+    "widget_electric_motor": {
+        "bind": ""
+    },
+    "widget_elevation": {
+        "bind": ""
+    },
+    "widget_engine": {
+        "bind": ""
+    },
+    "widget_engine_temperature": {
+        "bind": ""
+    },
+    "widget_flag": {
+        "bind": ""
+    },
+    "widget_force": {
+        "bind": ""
+    },
+    "widget_friction_circle": {
+        "bind": ""
+    },
+    "widget_fuel": {
+        "bind": ""
+    },
+    "widget_fuel_energy_saver": {
+        "bind": ""
+    },
+    "widget_gear": {
+        "bind": ""
+    },
+    "widget_heading": {
+        "bind": ""
+    },
+    "widget_instrument": {
+        "bind": ""
+    },
+    "widget_laps_and_position": {
+        "bind": ""
+    },
+    "widget_lap_time_history": {
+        "bind": ""
+    },
+    "widget_lift_and_coast_led": {
+        "bind": ""
+    },
+    "widget_navigation": {
+        "bind": ""
+    },
+    "widget_onboard_setting": {
+        "bind": ""
+    },
+    "widget_pace_notes": {
+        "bind": ""
+    },
+    "widget_pedal": {
+        "bind": ""
+    },
+    "widget_pit_stop_estimate": {
+        "bind": ""
+    },
+    "widget_push_to_pass": {
+        "bind": ""
+    },
+    "widget_radar": {
+        "bind": ""
+    },
+    "widget_rake_angle": {
+        "bind": ""
+    },
+    "widget_relative": {
+        "bind": ""
+    },
+    "widget_relative_finish_order": {
+        "bind": ""
+    },
+    "widget_ride_height": {
+        "bind": ""
+    },
+    "widget_rivals": {
+        "bind": ""
+    },
+    "widget_roll_angle": {
+        "bind": ""
+    },
+    "widget_rpm_led": {
+        "bind": ""
+    },
+    "widget_sectors": {
+        "bind": ""
+    },
+    "widget_session": {
+        "bind": ""
+    },
+    "widget_slip_angle": {
+        "bind": ""
+    },
+    "widget_slip_ratio": {
+        "bind": ""
+    },
+    "widget_speedometer": {
+        "bind": ""
+    },
+    "widget_standings": {
+        "bind": ""
+    },
+    "widget_steering_angle": {
+        "bind": ""
+    },
+    "widget_steering_meter": {
+        "bind": ""
+    },
+    "widget_steering_wheel": {
+        "bind": ""
+    },
+    "widget_stint_history": {
+        "bind": ""
+    },
+    "widget_suspension_force": {
+        "bind": ""
+    },
+    "widget_suspension_position": {
+        "bind": ""
+    },
+    "widget_suspension_travel": {
+        "bind": ""
+    },
+    "widget_system_performance": {
+        "bind": ""
+    },
+    "widget_timing": {
+        "bind": ""
+    },
+    "widget_track_clock": {
+        "bind": ""
+    },
+    "widget_track_map": {
+        "bind": ""
+    },
+    "widget_track_notes": {
+        "bind": ""
+    },
+    "widget_traffic": {
+        "bind": ""
+    },
+    "widget_trailing": {
+        "bind": ""
+    },
+    "widget_tyre_carcass": {
+        "bind": ""
+    },
+    "widget_tyre_deflection": {
+        "bind": ""
+    },
+    "widget_tyre_inner_layer": {
+        "bind": ""
+    },
+    "widget_tyre_load": {
+        "bind": ""
+    },
+    "widget_tyre_pressure": {
+        "bind": ""
+    },
+    "widget_tyre_temperature": {
+        "bind": ""
+    },
+    "widget_tyre_wear": {
+        "bind": ""
+    },
+    "widget_virtual_energy": {
+        "bind": ""
+    },
+    "widget_weather": {
+        "bind": ""
+    },
+    "widget_weather_forecast": {
+        "bind": ""
+    },
+    "widget_weight_distribution": {
+        "bind": ""
+    },
+    "widget_wheel_camber": {
+        "bind": ""
+    },
+    "widget_wheel_dimension": {
+        "bind": ""
+    },
+    "widget_wheel_toe": {
+        "bind": ""
+    },
+    "widget_wheelbase_temperature": {
+        "bind": ""
+    },
+    "widget_wind_direction": {
+        "bind": ""
+    },
+    "module_delta": {
+        "bind": ""
+    },
+    "module_force": {
+        "bind": ""
+    },
+    "module_fuel": {
+        "bind": ""
+    },
+    "module_hybrid": {
+        "bind": ""
+    },
+    "module_mapping": {
+        "bind": ""
+    },
+    "module_notes": {
+        "bind": ""
+    },
+    "module_sectors": {
+        "bind": ""
+    },
+    "module_stats": {
+        "bind": ""
+    },
+    "module_stint": {
+        "bind": ""
+    },
+    "module_vehicles": {
+        "bind": ""
+    },
+    "module_wheels": {
+        "bind": ""
+    }
+}

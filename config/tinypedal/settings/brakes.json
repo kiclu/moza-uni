@@ -1,0 +1,138 @@
+{
+    "Hyper - Front Brake": {
+        "failure_thickness": 25.0,
+        "heatmap": "brake_default"
+    },
+    "Hyper - Rear Brake": {
+        "failure_thickness": 25.0,
+        "heatmap": "brake_default"
+    },
+    "LMP2 - Front Brake": {
+        "failure_thickness": 25.0,
+        "heatmap": "brake_default"
+    },
+    "LMP2 - Rear Brake": {
+        "failure_thickness": 25.0,
+        "heatmap": "brake_default"
+    },
+    "GTE - Front Brake": {
+        "failure_thickness": 30.0,
+        "heatmap": "brake_default"
+    },
+    "GTE - Rear Brake": {
+        "failure_thickness": 30.0,
+        "heatmap": "brake_default"
+    },
+    "GT3 - Front Brake": {
+        "failure_thickness": 30.0,
+        "heatmap": "brake_default"
+    },
+    "GT3 - Rear Brake": {
+        "failure_thickness": 30.0,
+        "heatmap": "brake_default"
+    },
+    "Hyper - Ferrari Front Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_default"
+    },
+    "Hyper - Ferrari Rear Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_default"
+    },
+    "GT3 - Ferrari Front Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_default"
+    },
+    "GT3 - Ferrari Rear Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_default"
+    },
+    "LMP3 - ADESS Front Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_default"
+    },
+    "LMP3 - ADESS Rear Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_default"
+    },
+    "GT3 - ADESS Front Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_default"
+    },
+    "GT3 - ADESS Rear Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_default"
+    },
+    "LMP3 - Ligier Front Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_default"
+    },
+    "LMP3 - Ligier Rear Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_default"
+    },
+    "LMP3 - Duqueine Front Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_default"
+    },
+    "LMP3 - Duqueine Rear Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_default"
+    },
+    "LMP3 - Ginetta Front Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_default"
+    },
+    "LMP3 - Ginetta Rear Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_default"
+    },
+    "GT3 - Porsche Front Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_default"
+    },
+    "GT3 - Porsche Rear Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_default"
+    },
+    "LMP2_ELMS - Oreca Front Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_default"
+    },
+    "LMP2_ELMS - Oreca Rear Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_default"
+    },
+    "GT3 - Lexus Front Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_default"
+    },
+    "GT3 - Lexus Rear Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_default"
+    },
+    "GTE - Ferrari Front Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_optimal_400"
+    },
+    "GTE - Ferrari Rear Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_optimal_400"
+    },
+    "GT3 - Mercedes-AMG Front Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_optimal_400"
+    },
+    "GT3 - Mercedes-AMG Rear Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_optimal_400"
+    },
+    "LMP2 - Oreca Front Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_optimal_400"
+    },
+    "LMP2 - Oreca Rear Brake": {
+        "failure_thickness": 0.0,
+        "heatmap": "brake_optimal_400"
+    }
+}
