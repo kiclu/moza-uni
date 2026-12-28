@@ -67,9 +67,28 @@ class SessionProfilesTest(unittest.TestCase):
             {"session": {"enabled": True, "apply_profile": False}},
             telemetry=telemetry,
         )
+        wheel = _Wheel()
+        wheel.enable_ffb = mock.Mock()
         with mock.patch("moza.session.apply_profile") as apply:
-            follower.tick(_Wheel())
+            follower.tick(wheel)
         apply.assert_not_called()
+        wheel.enable_ffb.assert_called_once_with()
+
+    def test_disabled_session_profile_still_rearms_ffb(self) -> None:
+        telemetry = Telemetry()
+        telemetry._store(
+            SimpleNamespace(sim="acc", car_model="car", car_class="gt3"),
+            b"",
+            Common(connected=True, sim="acc", car="car", car_class="gt3"),
+        )
+        follower = SessionProfiles(
+            {"session": {"enabled": False}, "enable_ffb": True},
+            telemetry=telemetry,
+        )
+        wheel = _Wheel()
+        wheel.enable_ffb = mock.Mock()
+        follower.tick(wheel)
+        wheel.enable_ffb.assert_called_once_with()
 
     def test_falls_back_to_common_when_state_is_missing(self) -> None:
         telemetry = Telemetry()

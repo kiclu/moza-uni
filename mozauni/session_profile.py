@@ -39,6 +39,7 @@ class SessionProfiles:
         self._applied_pair: tuple[str, str, str] | None = None
         self._applied_key: tuple[str, str, str] | None = None
         self._live = ("", "", "")
+        self._was_live = False
 
     @property
     def live(self) -> tuple[str, str, str]:
@@ -56,20 +57,31 @@ class SessionProfiles:
     def tick(self, wheel) -> None:
         """Send the car / class / sim profile when the live session changes."""
         sc = self.cfg.get("session") or {}
-        if not sc.get("enabled", True) or not sc.get("apply_profile", True):
-            return
         state = self._read_state()
         if state is None:
+            self._was_live = False
             return
         sim = str(getattr(state, "sim", "") or "")
         car = str(getattr(state, "car_model", "") or "")
         car_class = str(getattr(state, "car_class", "") or "")
         if not sim:
+            self._was_live = False
             return
         pair = (sim, car, car_class)
         self._live = pair
         if self.bus is not None:
             self.bus.publish("session", pair)
+        if not self._was_live and self.cfg.get("enable_ffb", True):
+            enable_ffb = getattr(wheel, "enable_ffb", None)
+            if callable(enable_ffb):
+                try:
+                    enable_ffb()
+                    log.info("force feedback re-armed for live session")
+                except Exception:
+                    log.warning("could not re-arm force feedback", exc_info=True)
+        self._was_live = True
+        if not sc.get("enabled", True) or not sc.get("apply_profile", True):
+            return
         if pair == self._applied_pair and self._applied_key is not None:
             return
         from moza.profiles import active_key, entry_label, load_library, select_profile
@@ -93,6 +105,13 @@ class SessionProfiles:
         except Exception as exc:
             log.warning("profile was not applied: %s", exc)
             return
+        if self.cfg.get("enable_ffb", True):
+            enable_ffb = getattr(wheel, "enable_ffb", None)
+            if callable(enable_ffb):
+                try:
+                    enable_ffb()
+                except Exception:
+                    log.warning("force feedback re-arm after profile apply failed", exc_info=True)
         hold = _rotary_hold()
         if hold:
             try:

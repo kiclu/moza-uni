@@ -61,6 +61,7 @@ class Hardware(Module):
                     return
                 session = _session(wheel, cfg, Session)
                 log.info("wheelbase connected on %s", wheel._port_name)
+                _apply_wheel_config(wheel, cfg)
                 try:
                     while not self._stopping():
                         now = time.monotonic()
@@ -131,3 +132,30 @@ def _close(wheel) -> None:
         wheel.close()
     except Exception:
         log.debug("wheelbase close failed", exc_info=True)
+
+
+def _apply_wheel_config(wheel, cfg: dict) -> None:
+    """Restore firmware and motor state immediately after opening the wheel."""
+    try:
+        wheel.arm_live_leds()
+    except Exception:
+        log.debug("could not arm live LEDs", exc_info=True)
+    brightness = cfg.get("brightness") or {}
+    try:
+        wheel.set_brightness(int(brightness.get("level", 15)))
+    except Exception:
+        log.debug("could not apply wheel brightness", exc_info=True)
+    shift_kick = cfg.get("shift_kick") or {}
+    if shift_kick.get("enabled", True):
+        try:
+            wheel.set_gearshift_vibration(int(shift_kick.get("intensity", 2)))
+        except Exception:
+            log.debug("could not apply gearshift vibration", exc_info=True)
+    if cfg.get("enable_ffb", True):
+        enable_ffb = getattr(wheel, "enable_ffb", None)
+        if callable(enable_ffb):
+            try:
+                enable_ffb()
+                log.info("force feedback armed")
+            except Exception:
+                log.warning("could not arm force feedback", exc_info=True)
