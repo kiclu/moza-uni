@@ -210,6 +210,7 @@ class SettingsApp:
         self._busy = False
         self._closing = False
         self._loading = False
+        self._overlay_topmost = None
         self._rows: list[_Row] = []
         self._macro_sets: list[tuple[str, int, tk.StringVar]] = []
         self._channel_vars: dict[str, tuple[tk.StringVar, tk.StringVar]] = {}
@@ -272,6 +273,7 @@ class SettingsApp:
         if self.root.state() == "withdrawn":
             self.reload_from_disk()
         self.root.deiconify()
+        self._sync_overlay_priority()
         self.root.lift()
         _dark_chrome(self.root)
         try:
@@ -284,6 +286,16 @@ class SettingsApp:
             self.request_quit()
             return
         self.root.withdraw()
+        self._sync_overlay_priority()
+
+    def _sync_overlay_priority(self) -> None:
+        topmost = (
+            self.root.state() != "withdrawn"
+            and self.supervisor.tinypedal.enabled()
+        )
+        if topmost != self._overlay_topmost:
+            self.root.attributes("-topmost", topmost)
+            self._overlay_topmost = topmost
 
     def request_quit(self) -> None:
         if self._closing:
@@ -2345,6 +2357,7 @@ class SettingsApp:
         _open_path(str(config_dir()))
 
     def _tick(self) -> None:
+        self._sync_overlay_priority()
         host = self._host_snapshot()
         for name, var in self._enable_vars.items():
             enabled = bool(host["modules"][name]["enabled"])
