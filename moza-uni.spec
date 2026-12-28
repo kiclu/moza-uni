@@ -46,7 +46,9 @@ datas = []
 datas += collect_tree(ROOT / "modules", "modules")
 datas += collect_tree(PROJECTS / "moza-lights", "vendor/moza-lights")
 datas += collect_tree(PROJECTS / "moza-ctrl", "vendor/moza-ctrl")
-_tp = PROJECTS / "TinyPedal"
+_tp = ROOT / "vendor" / "TinyPedal"
+if not (_tp / "tinypedal" / "__init__.py").is_file():
+    _tp = PROJECTS / "TinyPedal"
 datas += collect_tree(_tp, "vendor/TinyPedal")
 datas += collect_named(_tp / "images", "vendor/TinyPedal/images", (".png", ".ico"))
 for name in ("host.json", "lights.json", "ctrl.json", "media.json"):
@@ -87,6 +89,13 @@ hiddenimports = [
     "PySide6.QtGui",
     "PySide6.QtWidgets",
     "PySide6.QtMultimedia",
+    # Dynamically loaded modules/ import these; Analysis does not see them.
+    "mozauni.session_profile",
+    "mozauni.telemetry",
+    "mozauni.hostconfig",
+    "mozauni.paths",
+    "mozauni.loader",
+    "mozauni.rotary",
 ]
 try:
     pyside_datas, pyside_bins, pyside_hidden = collect_all("PySide6")

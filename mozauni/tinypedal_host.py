@@ -12,7 +12,7 @@ import os
 import sys
 import threading
 
-from mozauni.paths import tinypedal_data_root, tinypedal_source_root
+from mozauni.paths import ensure_import_paths, tinypedal_data_root, tinypedal_source_root
 from mozauni.tinypedal_bridge import missing_reason
 
 log = logging.getLogger("mozauni.tinypedal")
@@ -226,11 +226,10 @@ def _place(pane, frame) -> None:
 def _boot() -> None:
     """Import TinyPedal and load its settings. No tray, no sim connection.
 
-    TinyPedal's files are relative to its own folder. That folder also holds
-    the separate program's Qt 5 libraries. Leaving Uni's working directory
-    there makes the packaged app load those libraries and abort, so the
-    directory is only used while the paths are resolved.
+    Preset paths are relative to Uni's TinyPedal data folder. The working
+    directory is that folder only while those paths are resolved.
     """
+    ensure_import_paths()
     data = tinypedal_data_root()
     source = tinypedal_source_root()
     previous = os.getcwd()
@@ -248,11 +247,12 @@ def _boot() -> None:
         tinypedal.override_pyside_version(6)
         _use_bundled_qt()
 
-        from tinypedal import paths
         from tinypedal.constant import FILE
         from tinypedal.log_handler import set_logging_level
 
-        path_global = paths.global_config_path()
+        path_global = str(data)
+        if not path_global.endswith(("\\", "/")):
+            path_global += os.sep
         if tinypedal.logger:
             raise RuntimeError("overlays were already started")
         tinypedal.logger = logging.getLogger("tinypedal")

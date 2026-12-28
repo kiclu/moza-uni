@@ -1,8 +1,9 @@
 """Read and write the overlay preset Uni draws itself.
 
-The preset stays in TinyPedal's settings folder so positions you already
-dragged into place are kept. Uni imports the overlay code; it does not
-launch TinyPedal as a second program.
+The preset lives in Uni's config directory. The first read copies a Desktop
+TinyPedal layout in so positions you already dragged stay put. Uni imports
+the overlay code from its own vendor folder; it does not launch TinyPedal
+as a second program.
 """
 
 from __future__ import annotations
@@ -28,8 +29,9 @@ def preset_path(root: Path | None = None) -> Path:
 
 
 def global_config_path(appdata: Path | None = None) -> Path:
-    base = appdata if appdata is not None else Path(os.environ.get("APPDATA", "."))
-    return base / "TinyPedal" / "config.json"
+    if appdata is not None:
+        return appdata / "TinyPedal" / "config.json"
+    return tinypedal_data_root() / "config.json"
 
 
 def widget_names(root: Path | None = None) -> list[str]:
