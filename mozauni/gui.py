@@ -118,9 +118,11 @@ def _dark_chrome(widget) -> None:
         widget.update_idletasks()
         hwnd = ctypes.windll.user32.GetParent(widget.winfo_id()) or widget.winfo_id()
         value = ctypes.c_int(1)
-        for attr in (20, 19):
-            ctypes.windll.dwmapi.DwmSetWindowAttribute(
-                hwnd, attr, ctypes.byref(value), ctypes.sizeof(value))
+        # Attr 19 enables immersive dark title bars. Attr 20 enables the host
+        # backdrop brush and can make a Tk/CustomTkinter window appear translucent,
+        # so deliberately leave it unset.
+        ctypes.windll.dwmapi.DwmSetWindowAttribute(
+            hwnd, 19, ctypes.byref(value), ctypes.sizeof(value))
     except Exception:
         pass
 
@@ -2283,8 +2285,10 @@ class SettingsApp:
         dialog.resizable(False, False)
         dialog.transient(self.root)
         _dark_chrome(dialog)
-        ctk.CTkLabel(dialog, text=title, font=self.font_head, text_color=TEXT, anchor="w").pack(anchor="w", padx=24, pady=(22, 6))
-        ctk.CTkLabel(dialog, text=message, font=self.font_body, text_color=MUTED, anchor="w",
+        ctk.CTkLabel(dialog, text=title, font=self.font_head, text_color=TEXT, anchor="w").pack(
+            anchor="w", padx=24, pady=(22, 4))
+        ctk.CTkLabel(
+            dialog, text=message, font=self.font_body, text_color=MUTED, anchor="w",
                      justify="left", wraplength=400).pack(anchor="w", padx=24)
         self._ghost(dialog, "Cancel", dialog.destroy, width=110).pack(anchor="e", padx=24, pady=18)
         dialog.lift()
@@ -2521,7 +2525,7 @@ class _Row:
             self._layer_row(slot, mapping)
             return
         if how == "Shift":
-            self._choice(slot, "Shift button", self.shift_pick, self.app.shift_choices(), mapping.get("shift"), self._shift_ids)
+            self._choice(slot, "Shift button", this.shift_pick, self.app.shift_choices(), mapping.get("shift"), self._shift_ids)
             self._entry(slot, "Button", self.button, None, self.title)
         elif how == "Rotary":
             self._choice(
