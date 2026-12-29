@@ -31,7 +31,9 @@ class SessionProfilesTest(unittest.TestCase):
         telemetry = Telemetry()
         bus = Bus()
         seen = []
+        loaded = []
         bus.subscribe("session", seen.append)
+        bus.subscribe("profile-loaded", loaded.append)
         state = SimpleNamespace(sim="lmu", car_model="oreca 07", car_class="lmp2")
         telemetry._store(state, b"", Common(
             connected=True, sim="lmu", car="oreca 07", car_class="lmp2",
@@ -54,6 +56,7 @@ class SessionProfilesTest(unittest.TestCase):
         select.assert_called_once_with(mock.ANY, "lmu", "oreca 07", "lmp2")
         apply.assert_called_once()
         self.assertEqual(seen[-1], ("lmu", "oreca 07", "lmp2"))
+        self.assertEqual(loaded, ["lmu / Class · LMP2"])
         self.assertEqual(follower.live, ("lmu", "oreca 07", "lmp2"))
 
     def test_disabled_apply_profile_is_a_no_op(self) -> None:

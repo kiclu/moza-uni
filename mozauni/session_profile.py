@@ -122,6 +122,8 @@ class SessionProfiles:
         self._applied_key = key
         label = sim if key[1] == "sim" else f"{sim} / {entry_label(key[1], key[2])}"
         log.info("profile applied for %s", label)
+        if self.bus is not None:
+            self.bus.publish("profile-loaded", label)
 
     def _read_state(self):
         """Prefer the shared bus session, then host LMU, then ACC."""

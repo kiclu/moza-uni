@@ -6,12 +6,15 @@ running, same as moza-lights left a windowless process you quit from the tray.
 
 from __future__ import annotations
 
+import logging
 import os
 import subprocess
 import threading
 from typing import Callable, Optional
 
 from mozauni.settings_model import overview_line
+
+log = logging.getLogger("mozauni.tray")
 
 try:
     import pystray
@@ -159,6 +162,15 @@ class TrayIcon:
                 icon.title = title
             except Exception:
                 pass
+
+    def notify(self, title: str, message: str) -> None:
+        icon = self._icon
+        if icon is None:
+            return
+        try:
+            icon.notify(message, title)
+        except Exception:
+            log.warning("could not show tray notification", exc_info=True)
 
     def stop(self) -> None:
         icon = self._icon
