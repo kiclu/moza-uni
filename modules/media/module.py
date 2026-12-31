@@ -43,6 +43,7 @@ class Media(Module):
             device_name=src.get("device_name", "wheel"),
             device_index=src.get("device_index"),
             safe_ffb=safe_ffb,
+            source="media",
         )
         media = MediaControl(cfg)
         if not controls.available:

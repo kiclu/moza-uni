@@ -11,8 +11,10 @@ import copy
 import ctypes
 import json
 import os
+import queue
 import sys
 import threading
+import time
 import tkinter as tk
 from tkinter import messagebox
 
@@ -210,7 +212,12 @@ class SettingsApp:
         self._busy = False
         self._closing = False
         self._loading = False
-        self._overlay_topmost = None
+        self._profile_notifications: queue.SimpleQueue[str] = queue.SimpleQueue()
+        self._profile_notice = ""
+        self._profile_notice_until = 0.0
+        self.supervisor.host.bus.subscribe(
+            "profile-loaded", self._profile_notifications.put,
+        )
         self._rows: list[_Row] = []
         self._macro_sets: list[tuple[str, int, tk.StringVar]] = []
         self._channel_vars: dict[str, tuple[tk.StringVar, tk.StringVar]] = {}
@@ -273,7 +280,6 @@ class SettingsApp:
         if self.root.state() == "withdrawn":
             self.reload_from_disk()
         self.root.deiconify()
-        self._sync_overlay_priority()
         self.root.lift()
         _dark_chrome(self.root)
         try:
@@ -286,16 +292,6 @@ class SettingsApp:
             self.request_quit()
             return
         self.root.withdraw()
-        self._sync_overlay_priority()
-
-    def _sync_overlay_priority(self) -> None:
-        topmost = (
-            self.root.state() != "withdrawn"
-            and self.supervisor.tinypedal.enabled()
-        )
-        if topmost != self._overlay_topmost:
-            self.root.attributes("-topmost", topmost)
-            self._overlay_topmost = topmost
 
     def request_quit(self) -> None:
         if self._closing:
@@ -2357,7 +2353,7 @@ class SettingsApp:
         _open_path(str(config_dir()))
 
     def _tick(self) -> None:
-        self._sync_overlay_priority()
+        self._show_profile_notifications()
         host = self._host_snapshot()
         for name, var in self._enable_vars.items():
             enabled = bool(host["modules"][name]["enabled"])
@@ -2372,8 +2368,9 @@ class SettingsApp:
             self.supervisor.tinypedal.status(), self.supervisor.tinypedal.enabled(),
             self.supervisor.crewchief.status(), self.supervisor.crewchief.enabled(),
         )
-        if self.status_var.get() != summary:
-            self.status_var.set(summary)
+        status = self._profile_notice if time.monotonic() < self._profile_notice_until else summary
+        if self.status_var.get() != status:
+            self.status_var.set(status)
         side_shown = getattr(self, "_side_shown", {})
         for name, (dot, label) in self._side_lines.items():
             module = self.supervisor.by_name(name)
@@ -2392,6 +2389,21 @@ class SettingsApp:
             self._tray_summary = summary
             self.tray.set_title("MOZA Uni — " + summary)
         self.root.after(500, self._tick)
+
+    def _show_profile_notifications(self) -> None:
+        while True:
+            try:
+                label = self._profile_notifications.get_nowait()
+            except queue.Empty:
+                return
+            if self.tray is not None:
+                self.tray.notify(
+                    "Wheelbase profile loaded",
+                    f"Loaded wheelbase, wheel, and pedal settings for {label}.",
+                )
+            else:
+                self._profile_notice = f"Wheelbase profile loaded: {label}"
+                self._profile_notice_until = time.monotonic() + 8.0
 
     def _host_snapshot(self) -> dict:
         path = hostconfig.host_path()

@@ -156,6 +156,9 @@ def _apply_wheel_config(wheel, cfg: dict) -> None:
         if callable(enable_ffb):
             try:
                 enable_ffb()
-                log.info("force feedback armed")
+                log.info(
+                    "sent wheelbase FFB re-arm command "
+                    "(game USB FFB state is not verified)"
+                )
             except Exception:
                 log.warning("could not arm force feedback", exc_info=True)
